@@ -1,0 +1,887 @@
+:root{color-scheme:light;--frame:#ffffff;--board:#ffffff;--board2:#f5f5f5;--white:#171717;--muted:#595959;--chalk:#252525;--yellow:#171717;--mint:#414141;--ink:#ffffff;--line:#777777;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;--hand:"Kaiti SC","STKaiti","KaiTi","Songti SC",Georgia,serif;--page:77rem}
+html{font-family:var(--sans);background:var(--frame);line-height:1.65;color:var(--white);scroll-behavior:smooth}body{margin:0}h1,h2,h3,p,figure,ul,ol{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-offset:5px}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}img{display:block;max-inline-size:100%}
+.board-frame{margin:clamp(.65rem,1.9vw,1.65rem);border-radius:.55rem;min-block-size:calc(100dvh - clamp(1.3rem,3.8vw,3.3rem));background:var(--board);position:relative;overflow:clip;box-shadow:0 1px 1px #0002}
+.board-frame::before{content:"";pointer-events:none;position:absolute;inset:0;background-image:repeating-linear-gradient(15deg,transparent 0 7px,#00000002 8px 9px,transparent 10px 14px),radial-gradient(ellipse at 65% 30%,#00000000,transparent 60%);z-index:0}
+.board-frame>*{position:relative;z-index:1}.wrap{inline-size:min(calc(100% - clamp(2rem,8vw,7rem)),var(--page));margin-inline:auto}
+.site-header{padding-block:1.05rem;border-bottom:1px solid #00000020}.head-inner{display:flex;align-items:center;justify-content:space-between;gap:.75rem 2rem;flex-wrap:wrap}
+.identity{font-size:1.05rem;font-weight:750;letter-spacing:.05em;display:flex;align-items:center;gap:.5rem}.brand-mark{inline-size:1.55rem;block-size:1.55rem;color:var(--yellow)}
+.nav{display:flex;align-items:center;gap:clamp(.65rem,2vw,1.6rem);flex-wrap:wrap;color:var(--muted);font-weight:560;font-size:.86rem}
+.nav a{padding:.38rem 0;position:relative;white-space:nowrap}.nav a:hover,.nav a[aria-current=page]{color:var(--white)}.nav a[aria-current=page]::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;block-size:2px;transform:rotate(-1.5deg);background:var(--yellow);border-radius:50%}.nav .language{color:var(--yellow)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.09fr);gap:clamp(1.3rem,4vw,4rem);align-items:center;padding-block:clamp(2rem,5vw,4.1rem) 2.4rem;min-block-size:min(31rem,63dvh)}
+.hero-copy{position:relative;min-inline-size:0}.kicker,.eyebrow{color:var(--mint);font-size:.76rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+.hero-title{font-size:clamp(2.2rem,1.6rem + 3.2vw,4.55rem);font-weight:650;line-height:1.14;letter-spacing:-.045em;margin-block:.9rem 1.05rem;max-inline-size:13ch}
+.hero-title span{display:inline-block}.hero-title .underline{position:relative;color:var(--yellow)}.hero-title .underline::after{content:"";position:absolute;inset-inline:0;inset-block-end:-.12em;border-bottom:2px solid var(--yellow);transform:rotate(-2deg);border-radius:30% 70%}
+.hero-desc{color:var(--chalk);font-size:clamp(1rem,.94rem + .3vw,1.25rem);max-inline-size:31rem;margin-block:1.25rem 1.5rem;line-height:1.8}
+.hero-actions,.actions{display:flex;gap:.8rem 1.1rem;align-items:center;flex-wrap:wrap}.chalk-button,.secondary,.primary{display:inline-flex;min-block-size:2.75rem;align-items:center;gap:.7rem;font-size:.92rem;font-weight:650}
+.chalk-button,.primary{border:1.5px solid var(--chalk);border-radius:1.4rem .85rem 1.1rem 1rem;background:transparent;padding-inline:1.1rem;transition:background .2s,color .2s,transform .2s}.chalk-button:hover,.primary:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow);transform:translateY(-2px)}.chalk-button:active,.primary:active{transform:scale(.97)}.secondary{color:var(--mint);text-decoration:underline;text-underline-offset:.24em;padding-inline:0}.secondary:hover{color:var(--yellow)}
+.play-icon{display:inline-block;inline-size:.52rem;block-size:.65rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.orbit{position:relative;aspect-ratio:1.12;max-inline-size:36rem;inline-size:100%;justify-self:end;isolation:isolate}.orbit-ring{position:absolute;inset:6% 12% 5%;border:1.5px solid #a0a0a0;border-radius:48% 52% 50% 49%;transform:rotate(-5deg);pointer-events:none}.orbit-ring::after{content:"";position:absolute;inset:4px -6px -4px 4px;border:1px dashed #bcbcbc;border-radius:50%}.mascot{position:absolute;inset-inline-start:50%;inset-block-start:48%;inline-size:59%;transform:translate(-50%,-38%);color:var(--chalk);filter:drop-shadow(0 1px 0 #00000015);z-index:0;pointer-events:none}
+.speech{position:absolute;inset-inline-start:50%;inset-block-start:1%;transform:translateX(-50%) rotate(-2deg);max-inline-size:62%;border:1.4px solid var(--chalk);border-radius:.7rem 1rem .7rem 1rem;padding:.5rem .85rem;background:var(--frame);color:var(--ink);font-size:.9rem;font-weight:620;white-space:normal;text-align:center;z-index:3}.speech:after{content:"";position:absolute;inset-block-end:-.45rem;inset-inline-start:48%;inline-size:.65rem;block-size:.65rem;background:var(--frame);border-inline-end:1.4px solid var(--chalk);border-block-end:1.4px solid var(--chalk);transform:rotate(45deg)}
+.doodle-button{position:absolute;z-index:2;display:grid;place-items:center;gap:.2rem;inline-size:26%;min-block-size:5.6rem;padding:.6rem .45rem;background:#ffffff;border:1.5px solid #858585;border-radius:48% 52% 46% 54%/50% 47% 53% 50%;transition:transform .22s,background .22s,border-color .22s;color:var(--chalk);text-align:center;line-height:1.2}.doodle-button svg{inline-size:2.6rem;block-size:2.6rem}.doodle-button span{font-size:.74rem;font-weight:620}.doodle-button:hover,.doodle-button[aria-pressed=true]{background:#eeeeee;border-color:var(--yellow);color:var(--yellow);transform:rotate(-3deg) translateY(-3px)}.doodle-button[aria-pressed=true]{box-shadow:0 0 0 3px #00000018}.doodle-button:active{transform:scale(.95)}
+.doodle-button:nth-of-type(1){inset-block-start:19%;inset-inline-start:1%}.doodle-button:nth-of-type(2){inset-block-start:19%;inset-inline-end:0}.doodle-button:nth-of-type(3){inset-block-end:8%;inset-inline-start:5%}.doodle-button:nth-of-type(4){inset-block-end:8%;inset-inline-end:4%}
+.orbit-hint{position:absolute;inset-inline-start:50%;inset-block-end:0;transform:translateX(-50%);font-size:.73rem;color:var(--muted);white-space:nowrap;letter-spacing:.06em}.tiny-star{position:absolute;inset-block-start:41%;inset-inline-start:21%;color:var(--yellow);font-size:1.6rem;transform:rotate(12deg);pointer-events:none}.tiny-star.right{inset-inline-start:auto;inset-inline-end:22%;inset-block-start:49%;font-size:1.2rem;color:var(--mint)}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-block-start:1px solid #0000003c;padding-block:1.25rem 1.15rem}.section-title h2{font-size:clamp(1.5rem,1.25rem + .8vw,2.2rem);font-weight:650;letter-spacing:-.04em}.section-title span{color:var(--mint);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}
+.shelf{padding-block:1.2rem 3rem}.shelf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem}.tile{display:block;position:relative;min-inline-size:0;border:1px solid #00000027;border-radius:.6rem .35rem .45rem .4rem;padding:.45rem;transition:transform .22s,border-color .22s,background .22s;background:#00000004}.tile:hover{transform:translateY(-4px) rotate(-.5deg);background:#0000000b;border-color:var(--yellow)}.tile:active{transform:scale(.98)}.tile figure{aspect-ratio:16/10;overflow:clip;background:#f1f1f1;border-radius:.25rem}.tile figure img{block-size:100%;inline-size:100%;object-fit:cover;transition:transform .35s}.tile:hover figure img{transform:scale(1.04)}.tile .poster{object-position:50% 75%}.tile figcaption{padding:.85rem .4rem .4rem}.tile strong{display:block;font-size:1rem;line-height:1.3}.tile small{font-size:.69rem;color:var(--muted);line-height:1.3;display:block;margin-block:.4rem .2rem}.tile .tile-arrow{float:right;color:var(--yellow)}.workflow-art{position:relative;block-size:100%;display:grid;place-items:center;color:var(--chalk);font-family:var(--hand);background:#f1f1f1}.workflow-art svg{inline-size:60%;block-size:auto}
+.view{padding-block:1.7rem 3.4rem}.view[data-view=work]{padding-block:0}.back{color:var(--mint);display:inline-flex;align-items:center;gap:.6rem;min-block-size:2.6rem;margin-block-end:1.8rem;font-size:.9rem;font-weight:620}.back:hover{color:var(--yellow)}.detail-head{max-inline-size:55rem;margin-block-end:1.8rem}.detail-head h1{font-size:clamp(2.2rem,1.55rem + 2vw,3.7rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin-block:.5rem 1rem}.detail-head p{color:var(--chalk);font-size:1.05rem;line-height:1.8;max-inline-size:48rem}.detail-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;margin-block-end:2.3rem}.detail-image{aspect-ratio:16/10;inline-size:100%;block-size:auto;object-fit:cover;border-radius:.45rem;object-position:center}.detail-image.poster{object-position:50% 73%}.detail-body{color:var(--muted);font-size:.96rem;line-height:1.8}.detail-body h2{color:var(--white);font-size:1.25rem;line-height:1.4;margin-block:.8rem}.detail-body p+p{margin-block-start:.9rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;padding-block:1.2rem;border-block:1px solid #00000035;margin-block:1.3rem .8rem}.stat strong{display:block;font-size:2.05rem;color:var(--yellow);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.1}.stat span{font-size:.78rem;color:var(--muted);display:block;margin-block-start:.35rem}.fine{font-size:.75rem;color:var(--muted);line-height:1.6;margin-block:.65rem}
+.case{border-radius:.65rem;border:1px solid #00000035;padding:1.35rem;margin-block-end:2.5rem;background:#00000005}.case-header{display:flex;justify-content:space-between;align-items:start;gap:.7rem 1rem;flex-wrap:wrap;margin-block-end:1.2rem}.case-header h2{font-size:1.22rem}.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}.case-cell strong{color:var(--chalk);font-size:.94rem}.case-cell p{color:var(--muted);font-size:.88rem;margin-block-start:.3rem}.case-cell .result-num{display:block;color:var(--yellow);font-size:1.8rem;font-weight:650;line-height:1.2;margin-block:.35rem}.toggle-area{margin-block-start:1.4rem;border-block-start:1px dashed #00000036;padding-block-start:1rem}.toggle{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:.8rem}.toggle button{padding:.45rem 1rem;background:transparent;border:1px solid #00000045;border-radius:1.4rem;font-size:.85rem}.toggle button[aria-pressed=true]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}.record{color:var(--chalk);font-family:var(--sans);background:#f2f2f2;border-radius:.4rem;padding:1rem;line-height:1.7}.record strong{color:var(--yellow)}.record p{font-size:.9rem}.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.2rem}.flow-step{border:1px solid #0000003b;padding:1rem;border-radius:.45rem}.flow-step span{color:var(--yellow);font-size:.78rem}.flow-step strong{display:block;font-size:1rem}.flow-step p{color:var(--muted);font-size:.85rem}.detail-nav{display:flex;flex-wrap:wrap;justify-content:space-between;border-block-start:1px solid #00000030;padding-block-start:1.5rem;gap:1rem;color:var(--mint);font-size:.9rem}.detail-nav a:hover{color:var(--yellow)}
+.about-intro{max-inline-size:50rem;margin-block:1rem 2.2rem}.about-intro h1{font-size:clamp(2rem,1.4rem + 2vw,3.5rem);line-height:1.2}.about-intro p{color:var(--muted);margin-block:.65rem;font-size:1rem}.experience-row{display:grid;grid-template-columns:minmax(7rem,.5fr) minmax(0,1.5fr);gap:1.6rem;padding-block:1.3rem;border-block-end:1px solid #00000023}.date{font-size:.85rem;color:var(--mint);font-variant-numeric:tabular-nums}.experience-row h3{font-size:1.15rem}.experience-row p{color:var(--muted);font-size:.95rem;margin-block:.35rem}.experience-row .metrics{color:var(--yellow);font-size:.88rem}.experience-row a{color:var(--mint);text-decoration:underline;text-underline-offset:.2em;font-size:.9rem}
+.writing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}.writing-link{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-block-end:1px solid #00000030;padding-block:1.1rem}.writing-link:hover{color:var(--yellow)}.writing-link small{display:block;color:var(--muted);font-size:.75rem}.arrow{color:var(--yellow)}
+.footer{border-block-start:1px solid #00000025;padding-block:1.1rem 1.5rem}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:.7rem 2rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}.footer-inner a{color:var(--chalk)}.footer-inner a:hover{color:var(--yellow)}
+.motion-in{animation:appear .36s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:no-preference){.mascot{animation:float 4.2s ease-in-out infinite;transform-origin:center bottom}@keyframes float{0%,100%{transform:translate(-50%,-38%) rotate(-.8deg)}50%{transform:translate(-50%,-42%) rotate(.8deg)}}}
+@media(max-width:55rem){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:.7rem;padding-block:2.25rem 1.8rem;min-block-size:0}.hero-title{font-size:clamp(2.3rem,1.8rem + 2.2vw,3.6rem)}.doodle-button{min-block-size:4.3rem;inline-size:29%}.doodle-button svg{inline-size:2.1rem;block-size:2.1rem}.speech{font-size:.82rem}.shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.case-grid{grid-template-columns:minmax(0,1fr);gap:1rem}.case-cell{border-block-end:1px solid #00000020;padding-block-end:.8rem}.case-cell:last-child{border:0;padding-block-end:0}.detail-hero{grid-template-columns:minmax(0,1fr);gap:1rem}.detail-image{max-block-size:28rem}.about-intro h1{font-size:2.5rem}}
+@media(max-width:38rem){.wrap{inline-size:calc(100% - 1.75rem)}.board-frame{margin:.35rem}.site-header{padding-block:.65rem}.head-inner{gap:.55rem}.identity{font-size:.9rem;letter-spacing:0}.nav{gap:.7rem;font-size:.77rem}.hero{display:flex;flex-direction:column;align-items:stretch;gap:1.45rem;padding-block:1.9rem 1.4rem}.hero-title{font-size:2.7rem;max-inline-size:15ch;margin-block:.6rem .8rem}.hero-desc{font-size:.98rem;margin-block:.8rem 1rem}.orbit{aspect-ratio:1.07;align-self:center;max-inline-size:25rem}.orbit-ring{inset:6% 8% 6%}.doodle-button{inline-size:28%;min-block-size:4.5rem;padding:.3rem}.doodle-button span{font-size:.66rem}.doodle-button svg{inline-size:2rem;block-size:2rem}.orbit-hint{font-size:.66rem}.speech{font-size:.78rem;max-inline-size:66%;padding:.45rem .6rem}.section-title{padding-block:.8rem 1rem}.shelf{padding-block:.9rem 2rem}.shelf-grid{gap:.8rem .65rem}.tile{padding:.3rem}.tile figcaption{padding:.6rem .15rem .25rem}.tile strong{font-size:.86rem}.tile small{font-size:.62rem}.view{padding-block:1rem 2.5rem}.back{margin-block-end:1rem}.detail-head h1{font-size:2.1rem}.detail-head p{font-size:.98rem}.stats{gap:.6rem}.stat strong{font-size:1.7rem}.stat span{font-size:.69rem}.case{padding:1rem}.experience-row{grid-template-columns:minmax(0,1fr);gap:.3rem}.writing-grid{grid-template-columns:minmax(0,1fr)}.flow{gap:.65rem}.flow-step{padding:.7rem}.footer-inner{gap:.3rem .8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-in{animation:none}.tile,.chalk-button,.doodle-button{transition:none}}
+/* Ink-on-paper theme. The illustrations and interaction retain the original playful layout. */
+html{background:#f3f3f3}
+.board-frame{box-shadow:none;border:1px solid #e0e0e0;background:white;border-radius:1.15rem}
+.board-frame::before{background:none}
+.site-header{border-bottom:1px solid #e8e8e8}
+.hero-title .underline::after{border-width:3px}
+.hero-copy .kicker{letter-spacing:.12em}
+.orbit-ring{border:1.4px solid #b0b0b0}
+.orbit-ring::after{border-color:#d0d0d0}
+.mascot{filter:none}
+.speech{background:#fff;color:#171717;border:1.5px solid #333;box-shadow:3px 3px 0 #e5e5e5}
+.speech::after{background:#fff;border-color:#333}
+.doodle-button{border:1.5px solid #777;background:#fff;color:#222;box-shadow:2px 2px 0 #ebebeb}
+.doodle-button:hover,.doodle-button[aria-pressed=true]{background:#171717;border-color:#171717;color:#fff}
+.doodle-button[aria-pressed=true]{outline:2px solid #171717;outline-offset:4px}
+.doodle-button:focus-visible{outline:2px solid #111;outline-offset:5px}
+.chalk-button,.primary{border-radius:1.2rem .9rem 1rem .9rem}
+.secondary,.back,.detail-nav a{color:#454545}
+.secondary:hover,.back:hover,.detail-nav a:hover{color:#111}
+.tile{border-color:#d8d8d8;background:#fff;box-shadow:0 2px 0 #efefef}
+.tile:hover{background:#f8f8f8;border-color:#333}
+.tile figure img{filter:grayscale(1);transition:filter .3s,transform .35s}
+.tile:hover figure img,.tile:focus-visible figure img{filter:grayscale(0)}
+.record{border:1px solid #d7d7d7}
+.toggle button{border-color:#767676}
+@media(max-width:38rem){.board-frame{border-radius:.7rem}}
+@media(forced-colors:active){.doodle-button[aria-pressed=true]{outline:2px solid Highlight}.speech,.doodle-button,.tile{border-color:CanvasText}}
+@media(prefers-reduced-motion:reduce){.tile figure img{transition:none}}
+
+/* Category directory, case studies, and the original reading archive integrated in one theme. */
+.nav{justify-content:flex-end;gap:clamp(.6rem,1.4vw,1.3rem)}
+.hero .doodle-button{position:absolute;text-decoration:none}
+.doodle-button .category-arrow{position:absolute;top:.4rem;right:.65rem;font-weight:400;font-size:.75rem}
+.doodle-button span:not(.category-arrow){font-size:clamp(.76rem,1vw,.98rem)}
+.category-shelf{padding-block:0 2rem}
+.category-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.directory-entry{display:grid;grid-template-columns:2.6rem 1fr auto;align-items:center;gap:.7rem;border-top:1px solid #d5d5d5;padding:1.1rem 0;transition:transform .2s}
+.directory-entry:hover{transform:translateY(-3px)}
+.directory-entry svg{width:2.5rem;height:2.5rem}
+.directory-entry strong{font-size:1rem;display:block}
+.directory-entry small{font-size:.76rem;display:block;color:#595959;margin-top:.15rem;line-height:1.5}
+.directory-entry>span{font-size:.85rem}
+.category-heading{display:flex;align-items:center;gap:clamp(1rem,3vw,2rem);padding:1.2rem 0 2.2rem;border-bottom:1px solid #ddd;margin-bottom:2rem}
+.category-heading>svg{width:clamp(4.5rem,8vw,7rem);height:auto;flex-shrink:0}
+.category-heading h1{font-size:clamp(2.4rem,3.7vw,3.8rem);font-weight:680;letter-spacing:-.045em;line-height:1.2;margin:.3rem 0}
+.category-heading p:not(.eyebrow){color:#555}
+.category-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.category-card{display:grid;grid-template-columns:minmax(8rem,.86fr) minmax(0,1.14fr);min-height:12rem;align-items:stretch;border:1px solid #dedede;border-radius:.85rem;overflow:hidden;transition:transform .2s,border-color .2s;background:#fff}
+.category-card:hover{transform:translateY(-3px);border-color:#555}
+.category-card-art{background:#f3f3f3;position:relative;min-height:10rem;overflow:hidden}
+.category-card-art img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;filter:grayscale(1);transition:filter .3s,transform .3s}
+.category-card:hover img,.category-card:focus-visible img{filter:grayscale(0);transform:scale(1.025)}
+.category-card-copy{padding:1rem 1.15rem;display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
+.category-card-copy h2{font-size:clamp(1.15rem,1.6vw,1.5rem);line-height:1.3;letter-spacing:-.035em}
+.category-card-copy p{font-size:.87rem;line-height:1.5;color:#555}
+.category-card-go{font-size:.85rem;font-weight:650;margin-top:auto;padding-top:.5rem}
+.category-art{display:grid;place-items:center;height:100%;width:100%;min-height:10rem}
+.category-art svg{width:48%;max-width:5rem;height:auto;color:#252525}
+.archive-detail .detail-head{margin-bottom:2rem}
+.archive-body{max-width:56rem;margin:0 auto 2.8rem;color:#303030;line-height:1.9;font-size:1rem}
+.archive-body h3{font-size:1.35rem;color:#111;margin:1.65rem 0 .75rem}
+.archive-body p{margin:.65rem 0 1rem;overflow-wrap:anywhere}
+.archive-body img{max-width:100%;height:auto;display:block}
+.archive-body blockquote{border-left:2px solid #999;padding:1rem 1.3rem;margin:1.3rem 0;background:#fafafa;white-space:normal}
+.archive-body blockquote span{display:block}
+.archive-body .introduction{margin-block:1.2rem 2rem}
+.archive-body .novel-cover,.archive-body .concept-art,.archive-body .development{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);align-items:start;gap:1.5rem;margin:1.3rem 0 2rem}
+.archive-body .novel-cover .introduction{margin:0}
+.archive-body .novel-cover img{max-height:500px;object-fit:contain}
+.archive-body .hidden-message{padding:.7rem 1rem;border-left:2px dashed #777}
+.reading-prose{max-width:42rem;margin:auto;font-size:1.04rem;line-height:1.9;word-break:normal;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+.reading-prose[lang="zh-CN"]{font-family:"Songti SC","Noto Serif CJK SC",serif}
+.reading-prose p{margin:1rem 0}
+.afterword{border-top:1px solid #ccc;margin-top:3rem;padding-top:1rem;max-width:42rem;margin-inline:auto}
+.comic-gallery{max-width:42rem;margin:1rem auto 1.6rem;border:1px solid #ddd;border-radius:.6rem;overflow:hidden;background:#f7f7f7}
+.comic-gallery figure{min-height:250px;display:grid;place-items:center;padding:.65rem}
+.comic-gallery figure img{max-height:min(75dvh,900px);width:auto;max-width:100%;object-fit:contain}
+.gallery-controls{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem;border-top:1px solid #ddd;background:#fff}
+.gallery-controls button{border:1px solid #777;border-radius:50%;width:2.8rem;height:2.8rem;background:white;font-size:1.15rem}
+.gallery-controls button:not(:disabled):hover{background:#111;color:white}
+.gallery-controls span{font-size:.85rem;font-variant-numeric:tabular-nums}
+.media-launch{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1rem;background:#f5f5f5;border:1px solid #ddd;border-radius:.6rem;padding:1.5rem;margin:1rem 0}
+.media-launch button{border:1px solid #222;border-radius:1rem;padding:.7rem 1.2rem;background:#fff;font-weight:650}
+.media-launch button:hover{background:#222;color:#fff}
+.media-launch a{font-size:.87rem;text-decoration:underline;text-underline-offset:.2em}
+.media-launch iframe{border:0;width:100%;aspect-ratio:16/9;background:#111}
+@media(max-width:55rem){.category-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.category-cards{grid-template-columns:1fr}.category-card{min-height:10rem}}
+@media(max-width:38rem){.head-inner{justify-content:center}.nav{justify-content:center;gap:.65rem;flex-wrap:wrap}.category-directory{gap:.9rem}.directory-entry{grid-template-columns:1.65rem 1fr;gap:.4rem}.directory-entry svg{width:1.65rem;height:1.65rem}.directory-entry>span{display:none}.category-heading{padding-bottom:1.3rem;margin-bottom:1rem;gap:.9rem}.category-heading h1{font-size:2.25rem}.category-heading p:not(.eyebrow){font-size:.85rem}.category-card{grid-template-columns:minmax(6rem,.8fr) minmax(0,1.2fr)}.category-card-copy{padding:.8rem;gap:.3rem}.category-card-copy h2{font-size:1.12rem}.category-card-copy p{font-size:.82rem}.archive-body .novel-cover,.archive-body .concept-art,.archive-body .development{grid-template-columns:1fr;gap:.7rem}.archive-body .novel-cover img{max-height:350px;margin:auto}.archive-body{font-size:.97rem}.reading-prose{font-size:1rem}.media-launch{padding:1rem}.hero .doodle-button{min-block-size:4.25rem}.hero .category-arrow{font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){.category-card,.category-card-art img,.directory-entry{transition:none}}
+
+/* Distinct visual language for games, comics, writing, and tools. */
+#work .hero{
+  min-block-size:max(31rem,calc(100svh - 12rem));
+  padding-block:clamp(2.6rem,7vw,6rem) clamp(2.4rem,5vw,4rem);
+  box-sizing:border-box;
+}
+.hero-instruction{font-size:.92rem;font-weight:650;display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem}
+.cat-prop{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+  .cat-prop:not([hidden]){animation:prop-enter .24s cubic-bezier(.22,.85,.32,1.18) both}
+  @keyframes prop-enter{from{opacity:.25;transform:translateY(6px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
+/* Category cards are real links; the content inside is a semantic article. */
+.category-card{display:block;min-height:0;container-type:inline-size;overflow:hidden;box-shadow:none}
+.collection-item{display:grid;height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr;min-width:0}
+.category-card-copy{min-width:0}
+.category-card-art img,.tile figure img{filter:none}
+.category-card:hover img,.category-card:focus-visible img{filter:none}
+.category-card-go{padding-top:.7rem}
+#games .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+#games .category-card-art{aspect-ratio:16/9;min-height:0;background:#eee}
+#games .category-card-art img{object-fit:cover;position:absolute;object-position:center}
+#games .category-card[href="#tomorrow-screening"] .category-card-art{isolation:isolate;background:#e9e6e2}
+#games .category-card[href="#tomorrow-screening"] .category-card-art:before{content:none}
+#games .category-card[href="#tomorrow-screening"] img{object-fit:cover;object-position:50% 68%}
+#games .category-card-copy{padding:1.15rem 1.2rem 1.25rem;min-height:8rem}
+.game-type-art{height:100%;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:.48rem;position:relative;padding:1rem;background:#f2f2f2;overflow:hidden;text-align:center}
+.game-type-art::before,.game-type-art::after{content:"";position:absolute;width:80%;height:80%;border:1px solid #c7c7c7;border-radius:50%;pointer-events:none;transform:rotate(-16deg)}
+.game-type-art::after{transform:rotate(16deg);width:58%;height:115%}
+.game-type-art span,.game-type-art small{z-index:1;font-size:.65rem;letter-spacing:.12em;color:#555}
+.game-type-art strong{font-family:var(--hand);font-size:clamp(1.75rem,3vw,3.1rem);line-height:1.15;position:relative;z-index:1;font-weight:600}
+#games .category-card[href="#shiguang-mengxing"] .game-type-art{background:#1f1f1f;color:#fff}
+#games .category-card[href="#shiguang-mengxing"] .game-type-art::before,#games .category-card[href="#shiguang-mengxing"] .game-type-art::after{border-color:#666}
+#games .category-card[href="#shiguang-mengxing"] .game-type-art span,#games .category-card[href="#shiguang-mengxing"] .game-type-art small{color:#d6d6d6}
+/* Comics use a gallery of complete, portrait-format source covers. */
+#comics .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);align-items:start}
+#comics .category-card{border:0;border-radius:0;overflow:visible;background:none}
+#comics .category-card-art{aspect-ratio:3/4.5;min-height:0;max-height:34rem;border-radius:.3rem;background:#f0f0f0}
+#comics .category-card-art img{object-fit:contain;position:absolute;background:#f6f6f6}
+#comics .category-card-copy{padding:1rem .2rem 0;min-height:7rem}
+#comics .category-card-copy h2{font-size:1.4rem}
+#comics .category-card:hover .category-card-art{box-shadow:0 6px 20px #0000001a}
+/* Paper spines and page edges make the writing section read as a bookshelf. */
+#writing .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem 1.8rem;align-items:start;max-width:65rem;margin-inline:auto}
+#writing .category-card{border:0;background:none;overflow:visible;max-width:19rem;width:100%;justify-self:center}
+#writing .category-card-art{aspect-ratio:3/4;min-height:0;position:relative;border-radius:.2rem .45rem .45rem .2rem;background:#efefef;overflow:visible;box-shadow:3px 3px 0 #ddd,5px 5px 0 #c8c8c8,8px 8px 0 #eee}
+#writing .category-card-art::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:.45rem;background:#00000020;pointer-events:none;border-radius:.2rem 0 0 .2rem}
+#writing .category-card-art img{object-fit:contain;position:absolute;inset:0;border-radius:.2rem .45rem .45rem .2rem;overflow:hidden}
+#writing .category-card-copy{padding:1.08rem .05rem 0;gap:.35rem}
+#writing .category-card-copy h2{font-size:1.18rem;line-height:1.35}
+.paper-book{height:100%;border:1px solid #b8b8b8;background:#fafafa;border-radius:.2rem .4rem .4rem .2rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:clamp(.65rem,2vw,1.5rem);box-sizing:border-box;color:#222}
+.paper-book svg{width:65%;flex:1;max-height:45%;height:auto}
+.paper-book strong{font-family:var(--hand);font-size:clamp(1.1rem,2.3vw,1.9rem);line-height:1.25;overflow-wrap:anywhere;font-weight:600}
+.paper-book span{font-size:clamp(.48rem,.9vw,.68rem);letter-spacing:.13em}
+#writing .category-card:hover .category-card-art{box-shadow:4px 5px 0 #d4d4d4,6px 7px 0 #bdbdbd,12px 12px 17px #0001}
+#tools .category-cards{max-width:65rem}
+#tools .collection-item{grid-template-columns:minmax(6rem,.6fr) minmax(0,1.4fr);grid-template-rows:1fr}
+@container(max-width:22rem){#tools .collection-item{grid-template-columns:1fr;grid-template-rows:auto 1fr}#tools .category-card-art{aspect-ratio:16/9;min-height:0}}
+@media(max-width:65rem){#games .category-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:38rem){
+  #work .hero{min-block-size:0;padding-block:2.5rem 2.2rem}
+  .hero-instruction{font-size:.88rem}
+  #games .category-cards{grid-template-columns:1fr;gap:1.4rem}
+  #games .category-card-copy{min-height:0;padding:.85rem 1rem 1rem}
+  #comics .category-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .85rem}
+  #comics .category-card-copy h2{font-size:1.15rem}
+  #comics .category-card-copy{min-height:0}
+  #writing .category-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7rem .9rem}
+  #writing .category-card-copy h2{font-size:1rem}
+  .paper-book strong{font-size:1.1rem}.paper-book span{font-size:.5rem}
+}
+@media(prefers-reduced-motion:reduce){.cat-prop,.category-card,.category-card-art img{animation:none;transition:none}}
+
+/* Home is a single viewport. Project and reading views remain natural-length pages. */
+.board-frame:has(#work:not([hidden])){
+  --home-edge:clamp(.65rem,1.9vw,1.65rem);
+  margin:var(--home-edge);
+  box-sizing:border-box;
+  block-size:calc(100dvh - 2 * var(--home-edge));
+  min-block-size:0;
+  display:flex;
+  flex-direction:column;
+}
+.board-frame:has(#work:not([hidden]))>.site-header,
+.board-frame:has(#work:not([hidden]))>.footer{flex:none}
+.board-frame:has(#work:not([hidden]))>#main{
+  flex:1 1 auto;min-block-size:0;display:flex;flex-direction:column
+}
+#work:not([hidden]){flex:1 1 auto;min-block-size:0;display:flex;flex-direction:column}
+#work .hero{
+  flex:1 1 auto;min-block-size:0;block-size:100%;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.09fr);
+  align-items:center;
+  padding-block:clamp(.65rem,2dvh,1.5rem);
+  gap:clamp(1rem,4vw,4rem);
+}
+#work .orbit-zone{
+  min-inline-size:0;min-block-size:0;align-self:stretch;
+  display:grid;place-items:center end;
+  container-type:size;
+}
+#work .orbit{
+  inline-size:min(100cqw,calc(100cqh * 1.12),36rem);
+  max-inline-size:100%;aspect-ratio:1.12;justify-self:end;
+}
+#work .hero-title{font-size:clamp(2.2rem,min(5.1vw,8.8dvh),4.55rem)}
+#work .hero-desc{margin-block:clamp(.55rem,1.7dvh,1.25rem) clamp(.55rem,2dvh,1.5rem)}
+#work .doodle-button{min-block-size:clamp(3.1rem,9.5dvh,5.6rem);padding:.35rem}
+#work .doodle-button svg{inline-size:clamp(1.55rem,4dvh,2.6rem);block-size:clamp(1.55rem,4dvh,2.6rem)}
+#work .doodle-button span:not(.category-arrow){font-size:clamp(.67rem,min(1.1vw,1.7dvh),.98rem)}
+#work .speech{padding:.35rem .65rem;font-size:clamp(.71rem,1.7dvh,.9rem)}
+#work .orbit-hint{font-size:clamp(.62rem,1.2dvh,.73rem)}
+@media(max-width:38rem){
+ .board-frame:has(#work:not([hidden])){--home-edge:.35rem}
+ .board-frame:has(#work:not([hidden])) .site-header{padding-block:.45rem}
+ .board-frame:has(#work:not([hidden])) .nav{gap:.25rem .7rem}
+ .board-frame:has(#work:not([hidden])) .nav a{padding:.22rem 0}
+ .board-frame:has(#work:not([hidden])) .footer{padding-block:.55rem}
+ .board-frame:has(#work:not([hidden])) .footer-inner{font-size:.66rem;gap:.15rem .55rem}
+ #work .hero{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:.55rem;padding-block:.8rem .65rem;align-items:start}
+ #work .hero-copy{align-self:start}
+ #work .hero-title{font-size:clamp(1.85rem,min(10vw,6.2dvh),2.65rem);margin-block:.35rem .4rem;line-height:1.1}
+ #work .hero-title br{display:none}
+ #work .hero-title span:first-child{margin-inline-end:.25em}
+ #work .hero-desc{font-size:clamp(.85rem,2dvh,1rem);margin-block:.55rem .35rem}
+ #work .hero-actions{gap:.45rem .75rem}
+ #work .hero-instruction,#work .hero-actions .secondary{min-block-size:2rem;font-size:.82rem}
+ #work .orbit-zone{place-items:center}
+ #work .orbit{inline-size:min(100cqw,calc(100cqh * 1.07),25rem);aspect-ratio:1.07;justify-self:center}
+ #work .doodle-button{inline-size:29%;min-block-size:clamp(2.8rem,8dvh,4.25rem);padding:.25rem;gap:.1rem}
+ #work .doodle-button span:not(.category-arrow){font-size:clamp(.61rem,1.35dvh,.72rem)}
+ #work .doodle-button svg{inline-size:clamp(1.4rem,3.4dvh,2rem);block-size:clamp(1.4rem,3.4dvh,2rem)}
+}
+@media(max-height:540px) and (min-width:38.01rem){
+ .board-frame:has(#work:not([hidden])) .site-header{padding-block:.42rem}
+ .board-frame:has(#work:not([hidden])) .footer{padding-block:.42rem}
+ #work .hero-title{font-size:clamp(1.7rem,7.4dvh,3rem);margin-block:.4rem}
+ #work .hero .kicker{font-size:.65rem}
+ #work .hero-desc{font-size:.9rem;margin-block:.5rem}
+ #work .hero .hero-actions>*{min-block-size:2rem;font-size:.8rem}
+}
+/* For extreme zoom or tiny split-screen windows, prefer scrolling over clipped controls. */
+@media(max-height:380px),(max-width:38rem) and (max-height:500px){
+ .board-frame:has(#work:not([hidden])){block-size:auto;min-block-size:calc(100dvh - 2 * var(--home-edge))}
+ #work .hero{block-size:auto;min-block-size:18rem}
+ #work .orbit-zone{container-type:inline-size;min-block-size:15rem}
+ #work .orbit{inline-size:min(100%,18rem)}
+}
+
+/* Screen-sized collection galleries: all card titles and covers are visible together. */
+.board-frame:not(:has(#work:not([hidden]))){
+ --page-edge:clamp(.65rem,1.9vw,1.65rem);
+ margin:var(--page-edge);box-sizing:border-box;
+ block-size:calc(100dvh - 2 * var(--page-edge));min-block-size:0;
+ display:flex;flex-direction:column;
+}
+.board-frame:not(:has(#work:not([hidden])))>.site-header,
+.board-frame:not(:has(#work:not([hidden])))>.footer{flex:none}
+.board-frame:not(:has(#work:not([hidden])))>#main{
+ flex:1 1 auto;min-block-size:0;overflow:auto;overscroll-behavior:contain;
+ scrollbar-gutter:stable;
+}
+.board-frame:has(.category-view:not([hidden]))>#main{
+ display:flex;flex-direction:column;scrollbar-gutter:auto;
+}
+.category-view:not([hidden]){
+ display:flex;flex-direction:column;flex:1 0 auto;block-size:100%;min-block-size:0;
+ box-sizing:border-box;padding-block:.5rem 1.2rem;
+}
+.category-view>.back{flex:none;margin:0;min-block-size:1.9rem;font-size:.82rem;align-self:flex-start}
+.category-view .category-heading{
+ flex:none;gap:.8rem;margin:0 0 .85rem;padding:.3rem 0 .7rem;
+}
+.category-view .category-heading>svg{inline-size:clamp(2.6rem,5.5dvh,4.2rem)}
+.category-view .category-heading .eyebrow{display:none}
+.category-view .category-heading h1{font-size:clamp(1.5rem,4dvh,2.6rem);margin:.12rem 0;line-height:1.2}
+.category-view .category-heading p:not(.eyebrow){font-size:clamp(.75rem,1.65dvh,.97rem);line-height:1.35}
+.category-view .category-cards{
+ flex:1 1 auto;min-block-size:0;align-content:stretch;
+ grid-auto-rows:minmax(0,1fr);gap:clamp(.55rem,1.7dvh,1.2rem);
+}
+#games .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#comics .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:stretch}
+#writing .category-cards{
+ grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
+ align-items:stretch;max-width:none;inline-size:100%;
+}
+#tools .category-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);inline-size:100%;max-width:none}
+.category-view .category-card{min-block-size:0;block-size:100%;max-inline-size:none;min-inline-size:0;overflow:visible}
+.category-view .collection-item{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;min-block-size:0;height:100%;align-items:stretch}
+.category-view .category-card-art{
+ block-size:100%;min-block-size:0;max-block-size:none;aspect-ratio:auto;
+ border-radius:.4rem;overflow:hidden;
+}
+.category-view .category-card-art img{position:absolute;inset:0;inline-size:100%;block-size:100%;max-block-size:none}
+.category-view .category-card-copy{
+ min-block-size:0;min-inline-size:0;padding:.4rem .5rem .4rem;gap:.12rem;
+}
+.category-view .category-card-copy .eyebrow{font-size:clamp(.59rem,1.25dvh,.75rem);line-height:1.35;letter-spacing:.04em}
+.category-view .category-card-copy h2{
+ font-size:clamp(.83rem,2.35dvh,1.22rem);line-height:1.22;
+ overflow-wrap:anywhere;
+}
+.category-view .category-card-copy p{display:none}
+.category-view .category-card-go{display:none}
+#games .category-card{overflow:hidden}
+#games .category-card-art{min-block-size:0;aspect-ratio:auto;border-radius:0}
+#games .category-card-copy{min-block-size:0;padding:.45rem .65rem}
+#games .game-type-art{gap:.15rem;padding:.3rem}
+#games .game-type-art strong{font-size:clamp(1.1rem,min(3.8dvh,2.8vw),2.5rem)}
+#games .game-type-art span,#games .game-type-art small{font-size:clamp(.49rem,1.1dvh,.67rem)}
+#comics .category-card-art{aspect-ratio:auto;min-block-size:0;max-block-size:none;background:transparent}
+#comics .category-card-art img{object-fit:contain;background:transparent}
+#comics .category-card-copy{min-block-size:0;padding:.55rem .1rem .3rem;text-align:center;align-items:center}
+#comics .category-card-copy h2{font-size:clamp(.9rem,2.45dvh,1.3rem)}
+#writing .category-card{
+ max-inline-size:none;width:100%;max-block-size:clamp(13rem,56dvh,25rem);align-self:center;
+}
+#writing .category-card-art{
+ aspect-ratio:auto;box-shadow:none;background:transparent;container-type:size;
+ display:grid;place-items:center;overflow:visible;
+}
+#writing .category-card-art::after{content:none}
+#writing .category-card-art img,.paper-book{
+ position:relative;inset:auto;inline-size:min(100cqw,calc(100cqh * .75));block-size:auto;aspect-ratio:3/4;
+ object-fit:contain;max-block-size:100%;box-shadow:2px 2px 0 #ccc,4px 4px 0 #e0e0e0;border-radius:.15rem .35rem .35rem .15rem;
+}
+#writing .paper-book{padding:clamp(.3rem,1.1dvh,.8rem)}
+#writing .paper-book strong{font-size:clamp(.68rem,2.2dvh,1.35rem)}
+#writing .paper-book span{font-size:clamp(.42rem,1.1dvh,.58rem);letter-spacing:.05em}
+#writing .category-card-copy{padding:.45rem .1rem .3rem;align-items:center;text-align:center}
+#writing .category-card-copy h2{font-size:clamp(.83rem,2dvh,1.15rem)}
+#writing .category-card:hover .category-card-art{box-shadow:none}
+#tools .category-card{max-block-size:clamp(11rem,48dvh,24rem);align-self:center;overflow:hidden}
+#tools .collection-item{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+#tools .category-card-art{min-height:0;aspect-ratio:auto;display:grid;place-items:center}
+#tools .category-art{min-height:0;height:100%}
+#tools .category-art svg{max-width:clamp(3.5rem,13dvh,8rem);width:45%}
+#tools .category-card-copy{padding:.85rem 1rem}
+#tools .category-card-copy p{display:block}
+#tools .category-card-go{display:block}
+@media(max-width:65rem){
+ #writing .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.75rem}
+ #writing .category-card{max-block-size:none}
+}
+@media(max-width:38rem){
+ .board-frame:not(:has(#work:not([hidden]))){--page-edge:.35rem}
+ .board-frame:not(:has(#work:not([hidden])))>.site-header{padding-block:.45rem}
+ .board-frame:not(:has(#work:not([hidden]))) .nav{gap:.25rem .7rem}
+ .board-frame:not(:has(#work:not([hidden]))) .nav a{padding:.22rem 0}
+ .board-frame:not(:has(#work:not([hidden])))>.footer{padding-block:.55rem}
+ .board-frame:not(:has(#work:not([hidden]))) .footer-inner{font-size:.66rem;gap:.15rem .55rem}
+ .category-view:not([hidden]){padding-block:.25rem .6rem}
+ .category-view>.back{min-height:1.5rem;font-size:.75rem}
+ .category-view .category-heading{gap:.55rem;padding:.15rem 0 .4rem;margin-bottom:.45rem}
+ .category-view .category-heading>svg{inline-size:2.25rem}
+ .category-view .category-heading h1{font-size:1.45rem}
+ .category-view .category-heading p:not(.eyebrow){font-size:.74rem}
+ #games .category-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:.45rem}
+ #games .category-card-copy{padding:.3rem .4rem .35rem}
+ #games .category-card-copy h2{font-size:clamp(.78rem,1.9dvh,1rem)}
+ #games .game-type-art strong{font-size:clamp(.92rem,2.9dvh,1.6rem)}
+ #games .game-type-art small{display:none}
+ #comics .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.45rem}
+ #comics .category-card{max-block-size:65%;align-self:center}
+ #comics .category-card-copy h2{font-size:.9rem}
+ #writing .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.65rem .4rem}
+ #writing .category-card-copy h2{font-size:.77rem}
+ #writing .paper-book strong{font-size:.72rem}
+ #writing .paper-book span{font-size:.4rem}
+ #tools .category-cards{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:.5rem}
+ #tools .category-card{max-block-size:none}
+ #tools .collection-item{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);grid-template-rows:1fr}
+ #tools .category-card-copy{justify-content:center;padding:.45rem}
+ #tools .category-card-copy p{font-size:.75rem}
+ #tools .category-card-go{padding-top:.2rem;font-size:.72rem}
+}
+@media(max-width:38rem) and (max-height:660px){
+ .category-view .category-heading p:not(.eyebrow){display:none}
+ .category-view .category-heading h1{font-size:1.3rem}
+ .category-view .category-card-copy .eyebrow{display:none}
+ #games .category-card-copy{padding:.3rem}
+}
+@media(max-height:390px),(max-width:38rem) and (max-height:480px){
+ .category-view:not([hidden]){block-size:auto;min-block-size:23rem}
+ .category-view .category-cards{min-height:18rem}
+}
+
+#writing .category-card-art{place-items:end center}
+.category-view h1[tabindex="-1"]:focus{outline:none}
+
+/* Four games, six reading samples, three AI entries: compact one-screen portfolios. */
+#games .category-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#games .promo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:3px;background:#fff}
+#games .promo-pair img{position:relative;inset:auto;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}
+.project-promo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.45rem}
+.project-promo-pair img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:.35rem}
+#tools .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+#tools .category-card-art img{object-fit:cover}
+#tools .category-card:first-child .category-card-art{background:#eee}
+@media(max-width:38rem){
+ #games .category-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ #games .promo-pair{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:2px}
+ #games .promo-pair img{object-fit:contain;background:#f5f5f5}
+ #tools .category-cards{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+ #tools .category-card-copy p{display:none}
+ #tools .category-card-copy h2{font-size:clamp(.85rem,2dvh,1.1rem)}
+ #tools .category-card-go{font-size:.7rem}
+ .project-promo-pair{grid-template-columns:1fr}
+}
+
+@media(min-width:38.01rem){#games .category-card:not(:has(.promo-pair)) .collection-item{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-rows:1fr}#games .category-card:not(:has(.promo-pair)) .category-card-copy{justify-content:center;padding:clamp(.7rem,2vw,1.3rem);gap:.35rem}#games .category-card:not(:has(.promo-pair)) .category-card-copy p{display:block;font-size:.8rem}#games .category-card[href="#emperor"] img{object-fit:contain;background:#eee9db}#games .category-card[href="#tomorrow-screening"] img{object-position:50% 56%}}
+#games .promo-pair img{object-fit:contain;background:#f5f5f5}
+
+/* Direct playable demos are independent links, never nested in another link. */
+.category-card.multi-action{position:relative}
+.category-card .card-link::after{content:"";position:absolute;inset:0;z-index:1}
+.category-card .direct-play{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-block-size:2rem;padding:.25rem .6rem;border:1px solid #222;border-radius:.6rem;background:#fff;color:#171717;font-size:.78rem;font-weight:650;white-space:nowrap;line-height:1.1;margin-top:.2rem}
+.category-card .direct-play:hover,.category-card .direct-play:focus-visible{background:#111;color:#fff}
+.category-card:has(.card-link:focus-visible){outline:2px solid #111;outline-offset:3px}
+.category-card .card-link:focus-visible{outline:none}
+#games .category-card[data-project="tomorrow-screening"] img{object-position:50% 56%}
+#tools .category-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tools .category-card .category-card-art{background:#f1f1f1}
+#tools .category-card-copy:has(.direct-play) .category-card-go{display:none}
+.detail-head .story-hook{font-size:clamp(1.05rem,1.5vw,1.26rem);font-weight:650;line-height:1.65;margin-bottom:.65rem}
+.detail-head .project-role{font-size:.9rem;line-height:1.65;color:#171717;font-weight:640;padding:.65rem 0;border-top:1px solid #d7d7d7;border-bottom:1px solid #d7d7d7;margin:.55rem 0 .85rem}
+.detail-head .project-note{font-size:clamp(.94rem,1.25vw,1.05rem);line-height:1.92;color:#434343;max-width:48rem}
+.detail-head .project-note+.actions{margin-top:1rem}
+.detail-head .project-note+.secondary{margin-top:.65rem}
+@media(min-width:38.01rem){#games .category-card.multi-action .category-card-copy{align-items:flex-start}}
+@media(max-width:38rem){#tools .category-cards{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}.category-card .direct-play{min-block-size:1.7rem;font-size:.69rem;padding:.15rem .45rem}.detail-head .project-role{font-size:.85rem}.detail-head .project-note{line-height:1.8}}
+
+
+/* Portfolio case-study presentation. */
+#games .category-card-art.commercial-cover img{object-fit:cover;object-position:center;background:transparent}
+#games .category-card-copy p{display:block}
+#games .category-card[data-project="tomorrow-screening"] .category-card-copy p{font-size:.8rem}
+#tools .workflow-preview{display:grid;place-items:center;background:#f5f5f5;padding:.6rem}
+.workflow-mini{display:grid;gap:.45rem;width:min(90%,22rem);color:#222;text-align:center}
+.workflow-count{font-size:clamp(1.15rem,4dvh,2.4rem);line-height:1.1}
+.workflow-count span{font-size:.65rem;font-weight:600}
+.workflow-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+.workflow-mini-grid span{display:flex;gap:.3rem;align-items:center;justify-content:center;border:1px solid #b9b9b9;border-radius:.3rem;background:white;padding:.3rem;font-size:.7rem;line-height:1.35}
+.workflow-mini-grid b{font-size:.6rem;color:#666}
+.workflow-mini small{font-size:.65rem;color:#666}
+.project-intro{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:clamp(1.25rem,3vw,3rem);margin-block-end:1.5rem}
+.project-intro .detail-head{margin:0;min-inline-size:0}
+.project-intro .detail-head h1{font-size:clamp(2rem,3.25vw,3.5rem)}
+.project-intro .detail-head .actions{margin-block:.85rem}
+.project-intro .stats{margin-block:.8rem .3rem;padding-block:.75rem;gap:.55rem}
+.project-intro .stat strong{font-size:clamp(1.35rem,2.7vw,2.1rem)}
+.project-intro .detail-head .fine{font-size:.74rem;color:#595959;line-height:1.5}
+.project-visual{min-inline-size:0}
+.project-visual .detail-image{aspect-ratio:16/9;object-fit:contain;background:#f3f3f3;max-block-size:none}
+.project-visual figcaption{font-size:.73rem;color:#666;margin-block-start:.4rem}
+.project-narrative{max-inline-size:72ch;color:#434343;line-height:1.8;font-size:1rem;margin-block:1rem 1.55rem;padding-inline-start:0}
+.project-detail-body{border-block-start:1px solid #ddd;padding-block:.8rem 1.25rem;margin-block-end:1.25rem}
+.fuyao-evidence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;border-block:1px solid #ddd;margin-block:.75rem 1rem;padding-block:.85rem}
+.fuyao-evidence strong{display:block;font-size:clamp(1.4rem,2.5vw,2.1rem);font-weight:700;line-height:1.15}
+.fuyao-evidence span{font-size:.75rem;color:#666;line-height:1.4}
+.loop-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.loop-compare>div{padding:.8rem;background:#fff;border:1px solid #ddd;border-radius:.45rem}
+.loop-compare h3{font-size:.9rem;margin-block-end:.6rem}
+.loop-compare p{font-size:.8rem;color:#595959;margin-block-start:.6rem}
+.slot-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3rem}
+.slot-grid i,.slot-grid span{border:1px solid #aaa;border-radius:.3rem;text-align:center;font-size:.75rem;padding:.45rem .15rem;font-style:normal}
+.slot-grid.after{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slot-grid.after span{background:#222;color:#fff;border-color:#222;font-weight:650}
+.loop-state{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;margin-block-start:1rem;font-size:.85rem}
+.loop-state strong{border:1px solid #aaa;border-radius:.4rem;background:white;padding:.45rem .65rem}
+@media(max-width:55rem){
+ .project-intro{grid-template-columns:1fr;gap:1rem}
+}
+@media(max-width:38rem){
+ #games .category-view{height:auto}
+ #games .category-card-copy p{display:block;font-size:.7rem;line-height:1.35}
+ #games .category-card[data-project="tomorrow-screening"] .category-card-copy p{font-size:.7rem}
+ #tools .workflow-mini-grid span{font-size:.56rem;padding:.2rem .1rem;gap:.13rem}
+ #tools .workflow-mini-grid b{display:none}
+ #tools .workflow-mini{width:100%}
+ .fuyao-evidence{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .loop-compare{grid-template-columns:1fr}
+}
+
+/* Final responsive checks: avoid oversized mobile thumbnails and preserve complete covers. */
+@media(min-width:38.01rem){
+ .view:has(.project-intro)>.back{margin-block-end:.65rem}
+}
+@media(max-width:38rem){
+ #games.category-view,#tools.category-view{block-size:auto;flex:0 0 auto;min-block-size:0}
+ #games .category-cards,#tools .category-cards{flex:none;grid-template-rows:none;grid-auto-rows:auto;align-content:start}
+ #games .category-card,#tools .category-card{block-size:auto;min-block-size:0;max-block-size:none;align-self:stretch}
+ #games .collection-item,#tools .collection-item{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;block-size:auto;height:100%}
+ #games .category-card-art,#tools .category-card-art{aspect-ratio:16/10;block-size:auto;min-block-size:0}
+ #games .category-card[href="#emperor"] img{object-fit:contain;background:#eee9df}
+ #games .category-card-copy,#tools .category-card-copy{padding:.55rem;justify-content:start;gap:.2rem}
+ #tools .category-card-art img{object-fit:cover}
+ #tools .workflow-mini{width:min(86%,18rem)}
+ #tools .workflow-mini-grid span{font-size:.72rem}
+ #tools .workflow-preview{aspect-ratio:16/9;min-block-size:9rem}
+ #tools .category-card-copy p{display:block;font-size:.76rem}
+}
+
+#tools .workflow-preview{box-sizing:border-box}
+
+/* Three selected original short stories. */
+#writing .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);max-width:none;width:100%;align-items:center}
+#writing .category-card{max-block-size:min(100%,26rem)}
+#writing .category-card-art{place-items:center}
+.reading-prose .story-chapter{font-size:1.12rem;font-weight:600;text-align:center;margin:2.1em 0 1.15em}
+@media(max-width:38rem){
+ #writing .category-cards{gap:.45rem;align-items:center}
+ #writing .category-card{max-block-size:min(100%,15rem)}
+ #writing .paper-book strong{font-size:clamp(.65rem,2.5vw,.92rem)}
+}
+
+/* Keep the official title in the upper part of the cover. */
+#games .category-card[href="#dreams-of-fuyao"] .commercial-cover img{object-position:50% 0%}
+
+/* Comic reading room */
+#comics .category-cards{inline-size:100%;max-inline-size:64rem;margin-inline:auto;column-gap:clamp(1rem,3.5vw,3.25rem)}
+#comics .category-card-copy h2{font-size:clamp(1rem,2.5dvh,1.36rem)}
+#comics .category-card-copy p{display:block;font-size:.76rem;line-height:1.3;color:#666}
+.archive-detail[data-category-parent="comics"]:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);
+ column-gap:clamp(1.2rem,3vw,3.25rem);row-gap:.55rem;box-sizing:border-box;block-size:100%;min-block-size:0;padding-block:.5rem .8rem
+}
+.archive-detail[data-category-parent="comics"]>.back{grid-column:1/-1;grid-row:1;margin:0;min-block-size:1.8rem;font-size:.83rem;justify-self:start}
+.archive-detail[data-category-parent="comics"]>.detail-head{grid-column:2;grid-row:2;max-inline-size:none;margin:0;padding-block:0 .7rem;border-block-end:1px solid #ddd;min-inline-size:0}
+.archive-detail[data-category-parent="comics"] .detail-head .eyebrow{font-size:.75rem;line-height:1.4;letter-spacing:.07em;color:#666}
+.archive-detail[data-category-parent="comics"] .detail-head h1{font-size:clamp(1.7rem,3.1vw,2.65rem);line-height:1.15;margin:.2rem 0 .4rem}
+.archive-detail[data-category-parent="comics"] .detail-head .project-role{font-size:.86rem;padding:0;margin:0 0 .4rem;border:0}
+.archive-detail[data-category-parent="comics"] .detail-head .secondary{font-size:.82rem;display:inline-flex;min-block-size:1.7rem;align-items:center}
+.archive-detail[data-category-parent="comics"]>.comic-gallery{
+ grid-column:1;grid-row:2/4;max-inline-size:none;inline-size:100%;block-size:100%;min-block-size:0;margin:0;display:grid;
+ grid-template-rows:minmax(0,1fr) auto;gap:.45rem;border:0;border-radius:0;background:transparent;overflow:visible
+}
+.archive-detail[data-category-parent="comics"] .comic-gallery figure{min-block-size:0;min-inline-size:0;block-size:100%;padding:0;position:relative;place-items:center;background:transparent;border-radius:0}
+.archive-detail[data-category-parent="comics"] .comic-gallery figure img{position:absolute;inset:0;inline-size:100%;block-size:100%;max-block-size:100%;object-fit:contain}
+.archive-detail[data-category-parent="comics"] .gallery-controls{justify-content:space-between;gap:.65rem;padding:.25rem .05rem;border:0;background:transparent}
+.archive-detail[data-category-parent="comics"] .gallery-controls button{inline-size:2.4rem;block-size:2.4rem;border-color:#aaa;font-size:1.04rem}
+.archive-detail[data-category-parent="comics"] .gallery-controls button:disabled{opacity:.28}
+.archive-detail[data-category-parent="comics"]>.comic-copy{grid-column:2;grid-row:3;min-block-size:0;min-inline-size:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-inline-end:.7rem}
+.archive-detail[data-category-parent="comics"] .archive-body{max-inline-size:none;margin:0;line-height:1.75;font-size:.94rem}
+.archive-detail[data-category-parent="comics"] .introduction{margin:0 0 1rem}
+.archive-detail[data-category-parent="comics"] .introduction>p:first-child{margin-block-start:.3rem}
+.archive-detail[data-category-parent="comics"] .archive-body blockquote{padding:.7rem .9rem;margin:.75rem 0 1rem}
+.archive-detail[data-category-parent="comics"] .detail-nav{padding-block-start:.65rem;font-size:.78rem}
+@media (max-width:46rem),(max-height:420px){
+ .archive-detail[data-category-parent="comics"]:not([hidden]){display:flex;flex-direction:column;block-size:auto;gap:.6rem;padding-block:.5rem 1rem}
+ .archive-detail[data-category-parent="comics"]>.detail-head{padding-block-end:.6rem}
+ .archive-detail[data-category-parent="comics"] .detail-head h1{font-size:1.9rem}
+ .archive-detail[data-category-parent="comics"]>.comic-gallery{block-size:clamp(13rem,44dvh,28rem);flex:none}
+ .archive-detail[data-category-parent="comics"]>.comic-copy{overflow:visible;overscroll-behavior:auto;padding:0}
+ .archive-detail[data-category-parent="comics"] .archive-body{font-size:.95rem}
+}
+@media(max-width:38rem){
+ #comics .category-cards{column-gap:.55rem}
+ #comics .category-card-copy p{display:none}
+ #comics .category-card-copy h2{font-size:.9rem}
+}
+
+/* Compact comic metadata */
+.archive-detail[data-category-parent="comics"]>.comic-toolbar{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1rem;min-block-size:1.9rem}
+.archive-detail[data-category-parent="comics"]>.comic-toolbar .back{margin:0;min-block-size:1.9rem;font-size:.83rem}
+.archive-detail[data-category-parent="comics"]>.comic-toolbar .secondary{font-size:.83rem;display:inline-flex;align-items:center;min-block-size:1.9rem;margin-inline-start:auto}
+.archive-detail[data-category-parent="comics"]>.detail-head{padding-block:0 .55rem}
+.archive-detail[data-category-parent="comics"] .detail-head h1{margin:0 0 .35rem}
+.archive-detail[data-category-parent="comics"] .comic-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .5rem;line-height:1.4}
+.archive-detail[data-category-parent="comics"] .comic-meta .eyebrow,.archive-detail[data-category-parent="comics"] .comic-meta .project-role{font-size:.8rem;letter-spacing:0;margin:0;padding:0;border:0;color:#555;font-weight:550;line-height:1.4}
+.archive-detail[data-category-parent="comics"] .comic-meta .meta-divider{font-size:.74rem;color:#999}
+@media(max-width:46rem){.archive-detail[data-category-parent="comics"]>.comic-toolbar .back,.archive-detail[data-category-parent="comics"]>.comic-toolbar .secondary{font-size:.79rem;min-block-size:2.25rem}.archive-detail[data-category-parent="comics"] .comic-meta{column-gap:.35rem}.archive-detail[data-category-parent="comics"] .comic-meta .eyebrow,.archive-detail[data-category-parent="comics"] .comic-meta .project-role{font-size:.75rem}}
+
+/* Slideshow playback and status */
+.archive-detail[data-category-parent="comics"] .gallery-status{display:flex;align-items:center;gap:.55rem}
+.archive-detail[data-category-parent="comics"] .gallery-controls .gallery-play{border:0;inline-size:1.8rem;block-size:1.8rem;background:transparent;font-size:.8rem;color:#444}
+.archive-detail[data-category-parent="comics"] .gallery-controls .gallery-play:not(:disabled):hover{background:#eee;color:#111}
+.archive-detail[data-category-parent="comics"] .gallery-controls .gallery-play span{font-size:.85rem;font-weight:650}
+
+/* The book cover is the sole title; keep its genre in the caption. */
+#writing .paper-book{justify-content:space-evenly;gap:.35rem}
+#writing .paper-book strong{font-size:clamp(.85rem,2.75dvh,1.55rem)}
+#writing .category-card-copy{padding-block:.45rem .2rem}
+@media(max-width:38rem){#writing .paper-book strong{font-size:clamp(.66rem,3.1vw,.92rem)}}
+
+/* Balance the sparse home hero */
+@media(min-width:38.01rem){
+ #work .hero{max-inline-size:68rem;inline-size:100%;margin-inline:auto;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1rem,2.5vw,2.5rem)}
+ #work .hero-copy{inline-size:100%;max-inline-size:30rem;justify-self:center;padding-inline-start:clamp(0rem,2.3vw,2rem);box-sizing:border-box}
+ #work .hero-title{font-size:clamp(2.2rem,min(6.25vw,11.4dvh),5.5rem);line-height:1.08;max-inline-size:none;margin-block:.15rem 1.4rem}
+ html[lang="en"] #work .hero-title{font-size:clamp(2.2rem,min(5.7vw,10.5dvh),5rem)}
+ #work .hero-desc{font-size:clamp(1rem,1.55vw,1.36rem);line-height:1.65;margin-block:.8rem 1.65rem}
+ #work .hero-instruction{font-size:clamp(.85rem,1.1vw,1.02rem)}
+ #work .orbit-zone{place-items:center}
+ #work .orbit{justify-self:center}
+}
+@media(min-width:38.01rem) and (max-height:540px){#work .hero-title{margin-block:.15rem .7rem}#work .hero-desc{margin-block:.4rem .8rem}}
+
+/* Ink morph: an event-driven SVG silhouette and liquid droplets, with reduced-motion static poses. */
+.ink-mascot{animation:none!important;overflow:visible}
+.ink-eyes{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .ink-mascot.ink-blink .ink-eyes{animation:ink-blink .24s ease-in-out both}
+ @keyframes ink-blink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.12)}}
+}
+
+/* Keep hover and hit-testing geometry identical; no edge-triggered flicker. */
+#work .doodle-button{transition:background-color .16s,color .16s,border-color .16s}
+#work .doodle-button:is(:hover,:active,[aria-pressed=true]){transform:none}
+
+/* Minimal playback control for the looping mascot, away from category hit targets. */
+.ink-loop-toggle{position:absolute;inset-inline-start:50%;inset-block-end:4.7%;translate:-50% 0;inline-size:2rem;block-size:2rem;display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:#fff;color:#777;z-index:3}
+.ink-loop-toggle[hidden]{display:none}
+.ink-loop-toggle:hover,.ink-loop-toggle:focus-visible{color:#171717;background:#f1f1f1}
+.ink-loop-toggle svg{pointer-events:none}
+@media(max-width:38rem){.ink-loop-toggle{inset-block-end:3.9%;inline-size:1.8rem;block-size:1.8rem}}
+
+
+/* Equal portrait covers: crop within their available space, not the original gallery files. */
+#comics .category-card-art{
+  container-type:size;display:grid;place-items:center;
+  overflow:visible;background:transparent;box-shadow:none;
+}
+#comics .category-card-art img{
+  position:relative;inset:auto;display:block;
+  inline-size:min(100cqw,calc(100cqh * 2 / 3));
+  block-size:auto;aspect-ratio:2/3;max-block-size:100%;
+  object-fit:cover;object-position:center;background:transparent;border-radius:0;
+}
+#comics .category-card[href="#glorious-girl-band"] .category-card-art img{object-position:50% 72%}
+#comics .category-card[href="#letter-in-the-night-rain"] .category-card-art img{object-position:50% 100%}
+#comics .category-card:hover .category-card-art{box-shadow:none}
+
+/* Keep translated navigation compact without separator or extra language padding. */
+@media(max-width:38rem){html[lang="en"] .board-frame .nav{column-gap:.45rem;row-gap:.25rem}}
+
+/* Avoid a second transform resampling pass: cover proportions stay fixed on hover. */
+#comics .category-card-art img,#comics .category-card:hover .category-card-art img,#comics .category-card:focus-visible .category-card-art img{transform:none;filter:none;transition:none}
+
+/* Fixed story titles and independent reading pane. */
+.archive-detail[data-category-parent="writing"]:not([hidden]){
+ display:grid;grid-template-columns:minmax(7rem, .24fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ gap:clamp(1.5rem,4vw,4rem);box-sizing:border-box;block-size:100%;min-block-size:0;
+ max-inline-size:66rem;margin-inline:auto;padding-block:clamp(.8rem,3dvh,2rem);
+}
+.archive-detail[data-category-parent="writing"]>.detail-head{
+ margin:0;min-inline-size:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+ padding-block-start:clamp(.9rem,6dvh,3rem);padding-inline-start:clamp(.25rem,2vw,1.5rem);
+}
+.archive-detail[data-category-parent="writing"]>.detail-head h1{
+ margin:0;font-size:clamp(1.7rem,min(3.7vw,6.6dvh),3rem);line-height:1.3;text-align:start;font-family:var(--sans);font-weight:650;
+}
+html[lang="zh-CN"] .archive-detail[data-category-parent="writing"]>.detail-head h1:where(:not([lang="en"])){
+ writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.23em;
+}
+html[lang="zh-CN"] .archive-detail[data-category-parent="writing"]>.detail-head h1:where([lang="en"]),
+html[lang="en"] .archive-detail[data-category-parent="writing"]>.detail-head h1{
+ font-size:clamp(1.45rem,2.4vw,2.15rem);overflow-wrap:anywhere;
+}
+.archive-detail[data-category-parent="writing"]>.detail-head p[lang="zh-CN"]{margin:.7rem 0 0;letter-spacing:.06em}
+.archive-detail[data-category-parent="writing"]>.archive-body{
+ min-block-size:0;min-inline-size:0;max-inline-size:none;margin:0;overflow:auto;
+ scrollbar-gutter:stable;overscroll-behavior:contain;padding-inline:clamp(.25rem,1vw,.8rem);
+}
+.archive-detail[data-category-parent="writing"]>.archive-body .reading-prose{padding-block-start:3.8em}
+.archive-detail[data-category-parent="writing"]>.archive-body .reading-prose>p:first-child{margin-block-start:.25rem}
+@media(max-width:46rem),(max-height:420px){
+ .archive-detail[data-category-parent="writing"]:not([hidden]){
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:.7rem;padding-block:.6rem .8rem
+ }
+ .archive-detail[data-category-parent="writing"]>.detail-head{
+  padding:.15rem .25rem .45rem;align-items:flex-start;
+ }
+ html[lang="zh-CN"] .archive-detail[data-category-parent="writing"]>.detail-head h1,
+ html[lang="en"] .archive-detail[data-category-parent="writing"]>.detail-head h1{
+  writing-mode:horizontal-tb;letter-spacing:0;font-size:clamp(1.35rem,5vw,1.9rem)
+ }
+ .archive-detail[data-category-parent="writing"]>.archive-body{padding-inline:.25rem}
+}
+
+/* Grandpa: chapter headings align with prose. */
+#grandpa .reading-prose .story-chapter{text-align:start}
+#grandpa .reading-prose .story-chapter:first-child{margin-block-start:.25rem}
+
+/* Game detail rooms: the same artwork-first reading layout as the comics. */
+.game-detail:not([hidden]){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);
+ grid-template-areas:"toolbar toolbar" "art heading" "art copy";gap:.55rem clamp(1.2rem,3vw,3.25rem);
+ box-sizing:border-box;block-size:100%;min-block-size:0;padding-block:.5rem .8rem;
+}
+.game-detail>.game-toolbar{grid-area:toolbar;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.3rem 1rem;min-block-size:1.9rem}
+.game-detail>.game-toolbar .secondary{font-size:.83rem;display:inline-flex;align-items:center;min-block-size:1.9rem}
+.game-detail>.detail-head{
+ grid-area:heading;max-inline-size:none;min-inline-size:0;margin:0;padding:0 0 .7rem;border-block-end:1px solid #ddd;
+}
+.game-detail .detail-head h1{font-size:clamp(1.65rem,3.1vw,2.65rem);line-height:1.15;margin:.2rem 0 .5rem;overflow-wrap:anywhere}
+.game-detail .detail-head .eyebrow{font-size:.75rem;line-height:1.4;letter-spacing:.07em;color:#666}
+.game-detail .detail-head .story-hook{font-size:1rem;margin:.35rem 0;line-height:1.55}
+.game-detail .detail-head .project-role{font-size:.86rem;line-height:1.65;padding:0;border:0;margin:.45rem 0;color:#444;font-weight:550}
+.game-detail .detail-head .actions{margin:.7rem 0 0!important;display:flex;flex-wrap:wrap;gap:.5rem .85rem;align-items:center}
+.game-detail .detail-head .secondary{font-size:.82rem}
+.game-detail>.game-art{grid-area:art;min-inline-size:0;min-block-size:0;margin:0;align-self:stretch;display:grid;grid-template-rows:minmax(0,1fr);place-items:center}
+.game-detail .game-art>img,.game-detail .game-gallery figure img{
+ display:block;inline-size:100%;block-size:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:transparent;border:0;border-radius:0;
+}
+.game-detail .game-art>figcaption,.game-detail .game-art>.fine{font-size:.73rem;line-height:1.5;color:#666;margin:.4rem 0 0}
+.game-detail .game-gallery{display:grid;gap:.45rem;min-inline-size:0}
+.game-detail .game-gallery figure{margin:0;min-inline-size:0;aspect-ratio:16/9;display:grid;place-items:center}
+.game-detail .game-gallery figure[hidden]{display:none}
+.game-detail .gallery-controls{padding:.25rem .05rem;border:0;background:transparent;gap:.6rem}
+.game-detail .gallery-controls button{inline-size:2.4rem;block-size:2.4rem;border-color:#aaa;font-size:1.04rem}
+.game-detail .gallery-status{display:flex;align-items:center;gap:.55rem}
+.game-detail .gallery-controls .gallery-play{border:0;inline-size:1.8rem;block-size:1.8rem;background:transparent;color:#444;font-size:.8rem}
+.game-detail .gallery-controls .gallery-play:not(:disabled):hover{background:#eee;color:#111}
+.game-detail .gallery-controls .gallery-play span{font-size:.85rem;font-weight:650}
+.game-detail>.game-copy{grid-area:copy;min-inline-size:0;min-block-size:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-inline-end:.6rem}
+.game-detail .archive-body{max-inline-size:none;margin:0;line-height:1.75;font-size:.94rem}
+.game-detail .project-note{font-size:.94rem;line-height:1.8;color:#434343;max-inline-size:none}
+.game-detail .project-narrative{max-inline-size:none;margin:.1rem 0 1rem;font-size:.94rem;line-height:1.8;padding-inline-start:0}
+.game-detail .project-detail-body{margin:0 0 .7rem;padding-block:.6rem}
+.game-detail .project-detail-body h2{font-size:1.05rem;margin:.45rem 0}
+.game-detail .fuyao-evidence{grid-template-columns:repeat(2,minmax(0,1fr));margin:.1rem 0 .8rem;padding:.6rem 0;gap:.55rem 1rem}
+.game-detail .fuyao-evidence strong{font-size:clamp(1.25rem,2.3vw,1.85rem)}
+.game-detail .case{padding:.75rem;margin-block-end:.7rem}
+.game-detail .case-header{gap:.4rem;margin-block-end:.6rem}
+.game-detail .case-header h2{font-size:1.05rem}
+.game-detail .loop-compare{grid-template-columns:1fr;gap:.5rem}
+.game-detail .detail-nav{padding-block-start:.65rem;font-size:.8rem}
+.game-detail .media-launch{padding:.75rem;gap:.6rem;margin:.8rem 0}
+@media(max-width:52rem),(max-height:440px){
+ .game-detail:not([hidden]){display:flex;flex-direction:column;block-size:auto;gap:.7rem;padding-block:.5rem 1rem}
+ .game-detail>.detail-head{padding-block-end:.6rem}
+ .game-detail>.game-toolbar .secondary{min-block-size:2.25rem;font-size:.79rem}
+ .game-detail .detail-head h1{font-size:clamp(1.45rem,5vw,1.9rem)}
+ .game-detail>.game-art{inline-size:100%;align-self:stretch}
+ .game-detail>.game-copy{overflow:visible;overscroll-behavior:auto;padding:0}
+}
+
+
+@media(min-width:52.01rem) and (min-height:441px){
+ .game-detail>.game-art>img{block-size:100%;max-block-size:100%;min-block-size:0;aspect-ratio:auto;object-fit:contain;object-position:center}
+}
+
+/* AI collection: three projects, each with space for a complete landscape image. */
+@media(min-width:38.01rem){
+ #tools .category-cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+ #tools .category-card{block-size:auto;max-block-size:none;align-self:center}
+ #tools .collection-item{grid-template-rows:auto 1fr}
+ #tools .category-card-art{aspect-ratio:16/9;block-size:auto}
+ #tools .category-card-copy{min-block-size:7.8rem}
+ #tools .workflow-preview{aspect-ratio:16/9}
+}
+#tools .category-card[data-project="natsuko-illustrated"] .category-card-art img{object-fit:contain}
+
+/* AI detail rooms reuse the artwork-first game/comic layout. */
+.ai-detail .stats{margin-block:.1rem .65rem;padding-block:.55rem .65rem;border-block-start:0;gap:.65rem}
+.ai-detail .stat strong{font-size:clamp(1.35rem,2.7vw,1.85rem)}
+.ai-detail .stat span{line-height:1.35}
+.ai-detail .case-grid{grid-template-columns:1fr;gap:.6rem}
+.ai-detail .case-cell:not(:last-child){border-block-end:1px solid #ddd;padding-block-end:.55rem}
+.ai-detail .workflow-art{place-items:center;background:transparent;font-family:var(--sans)}
+.ai-detail .workflow-visual{width:100%;max-inline-size:32rem;text-align:center;padding:1rem}
+.ai-detail .workflow-count{font-size:clamp(2.5rem,5vw,4.1rem);line-height:1.2;font-weight:650}
+.ai-detail .workflow-count span{font-size:.86rem;font-weight:500}
+.ai-detail .workflow-visual h2{font-size:1rem;margin:.65rem 0 1rem}
+.ai-detail .workflow-visual .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;text-align:start;margin:0}
+.ai-detail .workflow-visual .flow-step{min-inline-size:0;overflow-wrap:anywhere;border:0;border-block-start:1px solid #c8c8c8;border-radius:0;padding:.65rem .2rem;background:transparent}
+@media(min-width:52.01rem) and (min-height:441px){
+ .ai-detail:not([hidden]){grid-template-rows:minmax(1.9rem,auto) auto minmax(0,1fr)}
+}
+
+/* Short-fiction author note sidebars */
+:is(#grandpa,#signal-story,#katrina).archive-detail[data-category-parent="writing"]:not([hidden]){
+ grid-template-columns:minmax(0,.72fr) minmax(0,1.55fr);
+ gap:clamp(1.5rem,3.5vw,3rem);max-inline-size:none;
+}
+:is(#grandpa,#signal-story,#katrina).archive-detail[data-category-parent="writing"]>.detail-head{
+ min-block-size:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;
+ padding-block-start:clamp(.6rem,2.5dvh,1.5rem);padding-inline:0 .45rem;
+}
+html[lang="zh-CN"] :is(#grandpa,#signal-story,#katrina).archive-detail[data-category-parent="writing"]>.detail-head h1,
+html[lang="en"] :is(#grandpa,#signal-story,#katrina).archive-detail[data-category-parent="writing"]>.detail-head h1{
+ writing-mode:horizontal-tb;text-orientation:mixed;letter-spacing:0;
+ font-family:var(--sans);font-size:clamp(1.65rem,1.25rem + 1.1vw,2.3rem);line-height:1.25;
+}
+:is(#grandpa,#signal-story,#katrina) [data-author-note]{
+ font-family:Georgia,serif;font-size:clamp(.82rem,.78rem + .15vw,.94rem);line-height:1.85;
+ color:#393939;margin-block-start:1.35rem;min-inline-size:0;
+}
+:is(#grandpa,#signal-story,#katrina) [data-author-note][lang="zh-CN"]{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif}
+:is(#grandpa,#signal-story,#katrina) [data-author-note] .author-note-heading{
+ font:600 .8rem/1.4 var(--sans);letter-spacing:.09em;color:#171717;margin-block:0 .85rem;
+}
+:is(#grandpa,#signal-story,#katrina) [data-author-note] p{font:inherit;color:inherit;max-inline-size:none;margin:0;overflow-wrap:anywhere}
+:is(#grandpa,#signal-story,#katrina).archive-detail[data-category-parent="writing"]>.archive-body .reading-prose{
+ padding-block-start:clamp(.6rem,2.5dvh,1.5rem);max-inline-size:47rem
+}
+@media(max-width:46rem),(max-height:420px){
+ :is(#grandpa,#signal-story,#katrina).archive-detail[data-category-parent="writing"]:not([hidden]){
+  display:block;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+ }
+ :is(#grandpa,#signal-story,#katrina).archive-detail[data-category-parent="writing"]>.detail-head{
+  overflow:visible;scrollbar-gutter:auto;padding:.2rem 0 1.3rem;
+ }
+ :is(#grandpa,#signal-story,#katrina).archive-detail[data-category-parent="writing"]>.archive-body{
+  overflow:visible;scrollbar-gutter:auto;padding-inline:.25rem;
+ }
+ :is(#grandpa,#signal-story,#katrina) [data-author-note]{margin-block-start:1.1rem;font-size:.91rem;line-height:1.85}
+ :is(#grandpa,#signal-story,#katrina).archive-detail[data-category-parent="writing"]>.archive-body .reading-prose{padding-block-start:0}
+}
+
+/* The visual novel reuses the same image-first gallery as the comics. */
+#natsuko-illustrated .game-gallery{inline-size:100%;max-inline-size:100%}
+
+/* About: fixed introduction and independently scrollable experience, matching the reading pages. */
+#experience:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.55fr);
+ grid-template-rows:minmax(0,1fr);align-items:stretch;
+ gap:clamp(1.6rem,4vw,4rem);box-sizing:border-box;block-size:100%;min-block-size:0;
+ max-inline-size:none;margin-inline:0;padding-block:clamp(.8rem,3dvh,2rem);
+}
+#experience>.about-intro{
+ margin:0;min-inline-size:0;min-block-size:0;max-inline-size:none;
+ padding:clamp(.6rem,2.5dvh,1.5rem) .4rem 1rem 0;
+ overflow:auto;overscroll-behavior:contain;
+}
+#experience>.about-intro h1{margin-block:.35rem .85rem}
+#experience>.experience-history{
+ min-inline-size:0;min-block-size:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;
+ padding-block-start:clamp(.6rem,2.5dvh,1.5rem);padding-inline:0 .55rem;
+}
+#experience .experience-history>.section-title{
+ border:0;margin:0;padding:0 0 .65rem;
+}
+#experience .experience-history>.section-title h2{font-size:clamp(1.3rem,1rem + .6vw,1.65rem);letter-spacing:0}
+#experience .experience-row{
+ border:0;grid-template-columns:minmax(6rem,.45fr) minmax(0,1.55fr);
+ gap:1rem;padding-block:1rem 1.15rem;
+}
+#experience .experience-row .date{margin-block:.25rem 0;font-size:.86rem}
+#experience .experience-row h3{margin:0}
+#experience .experience-row p{line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:46rem),(max-height:420px){
+ #experience:not([hidden]){display:block;block-size:auto;min-block-size:0;padding-block:.65rem 1.5rem;}
+ #experience>.about-intro{overflow:visible;padding:.2rem 0 1.2rem;}
+ #experience>.experience-history{overflow:visible;scrollbar-gutter:auto;padding:0}
+ #experience .experience-row{grid-template-columns:minmax(0,1fr);gap:.3rem;padding-block:.85rem 1rem}
+}
+
+/* English game cards grow to fit longer copy instead of clipping labels or controls. */
+@media(min-width:38.01rem){
+ html[lang="en"] #games.category-view:not([hidden]){block-size:auto;min-block-size:100%}
+ html[lang="en"] #games .category-cards{flex:1 0 auto;grid-template-rows:repeat(2,minmax(min-content,1fr))}
+ html[lang="en"] #games .category-card{block-size:auto;min-block-size:0}
+ html[lang="en"] #games .category-card:not(:has(.promo-pair)) .collection-item{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:minmax(min-content,1fr);min-block-size:0}
+ html[lang="en"] #games .category-card:not(:has(.promo-pair)) .category-card-copy{min-block-size:min-content;align-self:center;padding:clamp(.65rem,1.25vw,1rem);gap:.25rem}
+}
+
+/* Signal Attenuation cover title: foreground type, untouched original CG. */
+#tools .signal-cover-title{position:absolute;inset-inline-start:6.5%;inset-block-start:43%;transform:translateY(-50%);z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:.36em;color:#d8dee9;text-shadow:0 1px 7px #020b13,0 1px 2px #020b13;pointer-events:none;max-inline-size:39%}
+#tools .signal-cover-title strong{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(1rem,8.1cqw,2.7rem);font-weight:200;line-height:1.1;white-space:nowrap;letter-spacing:-.045em;text-shadow:0 0 5px #d8dee91f,0 1px 4px #020b13}
+#tools .signal-cover-title small{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(.4rem,1.85cqw,.64rem);letter-spacing:.19em;line-height:1.25;color:#bbc6d0;font-weight:400;white-space:nowrap}

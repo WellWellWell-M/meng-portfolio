@@ -1,394 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <!-- 设置网页的基本属性 -->
-    <meta charset="UTF-8">
-    <!-- 确保页面在移动设备上正确显示 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 网页标题 -->
-    <title>have fun</title>
-    <!-- 链接到样式表文件 -->
-    <link rel="stylesheet" href="./css/style.css">
-    <!-- 设置网页图标 -->
-    <link rel="icon" type="image/png" href="./images/favicon.png">
-    <!-- 修改 JavaScript 路径 -->
-    <script src="./js/main.js" defer></script>
-    <script src="./js/slider.js" defer></script>
-</head>
-<body>
-    <!-- 把语言切换器移到这里 -->
-    <div class="language-switch">
-        <span>EN</span> | 
-        <a href="../zh/">中文</a>
-    </div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meng Liao | AI Narrative Designer · Game Writer</title><meta name="description" content="Over 10 years in storytelling and 5 years in games, including lead writing roles at two game studios. I specialize in long-form narrative design, character development and dialogue writing, with experience in interactive storytelling, AI character dialogue training and building creative workflows."><link rel="stylesheet" href="../portfolio-assets/chalk.css?v=20261230-signal-terminal"><link rel="icon" type="image/png" sizes="128x128" href="../portfolio-assets/favicon-ink.png"><link rel="icon" type="image/svg+xml" sizes="any" href="../portfolio-assets/favicon-ink.svg"><link rel="apple-touch-icon" href="../portfolio-assets/favicon-ink.png"><script src="../portfolio-assets/chalk.js?v=20261230-about-split" defer></script></head><body><div class="board-frame"><header class="site-header"><div class="wrap head-inner"><a class="identity" href="#work"><svg class="brand-mark" viewBox="0 0 84 76" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M42 7Q43 34 68 37Q43 39 42 66Q40 39 15 37Q40 35 42 7Z"/></svg><span>MENG LIAO / 廖梦</span></a><nav class="nav" aria-label="Main navigation"><a href="#games">Games</a><a href="#comics">Comics</a><a href="#writing">Writing</a><a href="#tools">AI Workflows</a><a href="#experience">About</a><a href="../zh/" class="language">中文</a></nav></div></header><main class="wrap" id="main"><section class="view" id="work" data-view="work"><section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><h1 class="hero-title" id="hero-title"><span>Hi, I’m</span><br><span class="underline">Meng.</span></h1><p id="hero-desc" class="hero-desc">I write stories, and make them playable.</p><div class="hero-actions"><span class="hero-instruction">Pick a story!</span></div></div><div class="orbit-zone"><div class="orbit" aria-label="Tap a doodle to explore"><div class="orbit-ring" aria-hidden="true"></div><svg class="mascot ink-mascot" style="opacity:0" viewBox="0 0 300 255" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs><filter id="ink-fluid" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="3.7" result="blur"/><feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="fluid"/><feBlend in="SourceGraphic" in2="fluid"/></filter><clipPath id="ink-eye-clip"><path d="M112 131C112 119 120 111 131 111C144 111 151 120 150 134C150 147 143 153 131 153C120 153 112 145 112 131Z"/><path d="M158 128Q170 118 185 123Q190 136 181 145Q174 151 165 145Q158 140 158 128Z"/></clipPath></defs>
+  <ellipse class="ink-shadow" cx="150" cy="215" rx="73" ry="5" fill="#191919" opacity=".065"/>
 
-    <!-- 整个页面的主容器，分为左右两部分 -->
-    <div class="container">
-        <!-- 左侧边栏：包含个人信息和导航菜单 -->
-        <nav class="sidebar">
-            <!-- 头部区域：展示头像和个人简介 -->
-            <div class="header">
-                <!-- 头像容器 -->
-                <div class="avatar">
-                    <img src="./images/avatar.png" alt="Meng's avatar">
-                </div>
-                <!-- 添加链接和cursor样式 -->
-                <div class="intro" style="cursor: pointer;" id="home-link">
-                    <h1>hi I'm Meng</h1>
-                    <div class="description">I want to make games everyone can play</div>
-                </div>
-            </div>
+  <g fill="#191919" filter="url(#ink-fluid)">
+    <path class="ink-body" d="M150.00 124.00 C156.00 124.00 162.00 124.00 167.67 124.50 C173.33 125.00 178.67 126.00 183.67 127.50 C188.67 129.00 193.33 131.00 197.17 133.17 C201.00 135.33 204.00 137.67 206.83 139.83 C209.67 142.00 212.33 144.00 215.17 146.17 C218.00 148.33 221.00 150.67 224.00 153.17 C227.00 155.67 230.00 158.33 231.67 161.17 C233.33 164.00 233.67 167.00 232.33 169.83 C231.00 172.67 228.00 175.33 224.17 177.67 C220.33 180.00 215.67 182.00 210.83 183.67 C206.00 185.33 201.00 186.67 196.17 188.17 C191.33 189.67 186.67 191.33 181.83 192.67 C177.00 194.00 172.00 195.00 166.67 195.83 C161.33 196.67 155.67 197.33 150.00 197.33 C144.33 197.33 138.67 196.67 133.17 196.00 C127.67 195.33 122.33 194.67 116.83 193.83 C111.33 193.00 105.67 192.00 100.33 190.67 C95.00 189.33 90.00 187.67 85.67 185.50 C81.33 183.33 77.67 180.67 75.50 177.83 C73.33 175.00 72.67 172.00 73.17 169.17 C73.67 166.33 75.33 163.67 77.00 161.17 C78.67 158.67 80.33 156.33 81.50 153.83 C82.67 151.33 83.33 148.67 84.50 146.00 C85.67 143.33 87.33 140.67 89.83 138.00 C92.33 135.33 95.67 132.67 99.83 130.67 C104.00 128.67 109.00 127.33 114.50 126.33 C120.00 125.33 126.00 124.67 132.00 124.33 C138.00 124.00 144.00 124.00 150.00 124.00 Z"/>
+    <ellipse class="ink-seed" cx="150" cy="52" rx="7" ry="9" opacity="0"/>
+    <circle class="ink-orb" cx="49" cy="100" r="3.3"/>
+    <circle class="ink-orb" cx="251" cy="69" r="4.4"/>
+    <circle class="ink-orb" cx="268" cy="137" r="3"/>
+    <circle class="ink-orb" cx="75" cy="188" r="4"/>
+  </g>
 
-            <!-- 作品导航菜单列表 -->
-            <ul class="menu">
-                <!-- 每个菜单项都包含标题和描述 -->
-                <li>
-                    <!-- active类表示当前选中的项目 -->
-                    <a href="#star-game" class="menu-link active">
-                        <span class="title">Star Game</span>
-                        <span class="description">Solo-developed Web Game</span>
-                    </a>
-                </li>
-                <!-- 其他作品菜单项，结构相同 -->
-                <li>
-                    <a href="#dreams-of-fuyao" class="menu-link">
-                        <span class="title">Dreams of FUYAO</span>
-                        <span class="description">Lead Narrative Designer, MMORPG</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#the-well" class="menu-link">
-                        <span class="title">The WELL</span>
-                        <span class="description">English Short Sci-Fi</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#twin-embroidery" class="menu-link">
-                        <span class="title">Twin Embroidery</span>
-                        <span class="description">Digital Comic Series</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#glorious-girl-band" class="menu-link">
-                        <span class="title">The Glorious Girl Band</span>
-                        <span class="description">Digital Comic Series</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#letter-in-the-night-rain" class="menu-link">
-                        <span class="title">A Letter in the Night Rain</span>
-                        <span class="description">Digital Comic Series</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#xiu-xian" class="menu-link">
-                        <span class="title">In Life, Two Words: Xiu Xian</span>
-                        <span class="description">Original Fantasy Light Novel</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#more-samples" class="menu-link">
-                        <span class="title">More Writing Samples</span>
-                        <span class="description">in Chinese, before 2018</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#about" class="menu-link">
-                        <span class="title">about me</span>
-                        <span class="description">Experience & Contact</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-
-        <!-- 右侧主内容区域 -->
-        <main class="content">
-            <!-- 主页装饰 -->
-            <div class="scroll-container">
-                <img src="images/scroll.png" alt="Ancient scroll with character" class="scroll-image">
-                <span class="scroll-description">and i LOVE zelda!!!</span>
-            </div>
-
-            <!-- Comics and Projects Section -->
-            <div class="project-container">
-                <!-- Star Game 项目展示区域 -->
-                <section id="star-game-section" class="content-section project-content">
-                    <!-- 游戏展示区域 -->
-                    <div class="game-container">
-                        <iframe id="game-frame" src="https://WellWellWell-M.github.io/star-game" allowfullscreen></iframe>
-                        <button class="restart-btn">Restart</button>
-                    </div>
-
-                    <!-- 游戏介绍文本区域 -->
-                    <h3>Overview</h3>
-                    <p>This is a mini game that unfolds across three screens in about two minutes. As my first solo game development project, it marks a special milestone in my coding journey. Over three weeks, I taught myself essential tools - from game engines (GMS, Godot) to AI assistants (Cursor, Midjourney, Stable Diffusion) and version control (GitHub).</p>
-                    
-                    <p>I tried to tell a story about a lonely girl who shoots down stars and encircles them to make them her companions. Eventually, she creates an entire universe - including the Sun, Earth, and Moon - yet remains alone. I wish I had more time to tell the story through gameplay instead of text (and create better artwork - sorry about my poor pixel sprite animation!).</p>
-                    
-                    <p>Though it's far from perfect (quite rough actually), I'm proud to have brought it from concept to playable reality. I chose to omit tutorials, trusting in our natural inclination to play. But here's a small hint if you're wondering how to get <span class="highlight">starTed</span> - </p>
-
-                    <p class="hidden-message">
-                        <span>sometimes you need to draw your own path:)</span>
-                    </p>
-
-                    <h3>Concept Art</h3>
-                    
-                    <div class="concept-art">
-                        <img src="images/concept-art.jpg" alt="Star Game concept art" class="concept-image">
-                        <p>I used Midjourney to create the initial concept art, inspired by Van Gogh's starry nights. Then I ran it through Stable Diffusion to transform it into pixel art - which you'll see in the game's final scene. I had a lot of fun playing with these AI tools and can't wait to experiment more with them in future projects!</p>
-                    </div>
-
-                    <h3>Development</h3>
-                    <div class="development">
-                        <img src="images/development.jpg" alt="Star Game development process" class="development-image">
-                        <p>Though I had great help from Cursor AI as my coding assistant, programming was still the most challenging part of the development process. At first, I needed Cursor to explain every line of code to me. But gradually, I learned to read most of the code and even started tweaking parameters on my own. I have to say, it felt like magic - watching the game respond to my code changes was fascinating! This experience has definitely motivated me to learn more about programming - just like now building my personal portfolio website.</p>
-                    </div>
-                </section>
-
-                <!-- Dreams of FUYAO 项目展示区域 -->
-                <section id="dreams-of-fuyao-section" class="content-section project-content">
-                    <h3>
-                        <a href="https://fyym.37.com.cn/" target="_blank" class="game-title">
-                            Dreams of FUYAO
-                            <span class="link-icon">⤴</span>
-                        </a>
-                    </h3>
-                    
-                    <!-- 第一个视频 -->
-                    <div class="video-container">
-                        <iframe 
-                            width="720" 
-                            height="405" 
-                            src="https://www.youtube.com/embed/pVgCFE0LW2E" 
-                            title="Dreams of FUYAO Gameplay 1"
-                            frameborder="0" 
-                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
-                    </div>
-                    <div class="introduction">
-                        <h3>Note</h3>                        
-                        <p>Dreams of FUYAO centers on women's awakening, with its story told primarily through the female protagonist's perspective. The teaser adopts this same narrative approach.</p>
-                        
-                        <p>In the trailer, I focused on highlighting several layers of conflict: the tension between a seemingly prosperous nation and its underlying social unrest; the external conflict between the protagonist's ambition for power and the era's expectations of women; and the internal struggle of the protagonist as she faces obstacles in her growth and advancement.</p>
-                        
-                        <p>These conflicts are woven together through both narrative and visual elements. A key sequence I designed shows the protagonist's transformation: betrayed and sinking into water—a metaphor for despair—she ultimately opens her eyes again, emerging stronger than before. This moment symbolizes her awakening and self-empowerment.</p>
-                        
-                        <p>Through this interplay of story and visuals, I hope to spark players' curiosity about how these conflicts will be resolved and build anticipation for the story ahead.</p>
-                    </div>
-
-                    <!-- 第二个视频 -->
-                    <div class="video-container">
-                        <iframe 
-                            width="720" 
-                            height="405" 
-                            src="https://www.youtube.com/embed/iw0nIek8Gtk" 
-                            title="Dreams of FUYAO Gameplay 2"
-                            frameborder="0" 
-                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
-                    </div>
-                    <div class="introduction">
-                        <h3>Note</h3>
-                        <p>As the lead narrative designer and visual supervisor, I directed this opening cinematic to immerse players in the world of Dreams of FUYAO.</p>
-                        
-                        <p>Visually, we merged traditional ink painting with gold-line techniques, symbolizing the fusion of classical settings (a feudal dynasty) with modern themes (women's awakening). Working closely with animators, we crafted several meaningful shots—such as when narrating Chancellor Duan's rise to power with public support, the camera descends from his feet to a battlefield littered with corpses, creating a visual counterpoint to the narrative that invites players to question the story's deeper implications.</p>
-                        
-                        <p>Narratively, the cinematic sets the stage by introducing the world and its initial conflict: how will our protagonist confront the Academy's fall from grace? It also subtly weaves in Hua Cijing—not just a figure of the past, but a character whose journey parallels the protagonist's, together embodying the central exploration of women's awakening.</p>
-                    </div>
-
-                    <!-- 第三个视频 -->
-                    <div class="video-container">
-                        <iframe 
-                            width="720" 
-                            height="405" 
-                            src="https://www.youtube.com/embed/Eb_eBkAWGkc" 
-                            title="Dreams of FUYAO Gameplay 3"
-                            frameborder="0" 
-                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
-                    </div>
-                    <div class="introduction">
-                        <h3>Note</h3>
-                        <p>This is the character trailer for Hua Cijing—a pivotal antagonist whose journey intertwines with the protagonist's, like two reflections in a mirror, one inside and one outside, in Dreams of FUYAO.</p>
-                        
-                        <p>Hua Cijing's story draws from a long-standing literary tradition, such as the Qing Dynasty's Destiny of Rebirth, where talented women rise to power only to face inevitable constraints. To reflect this parallel and highlight her character's unique presence, I incorporated elements of Chinese opera rather than conventional monologues.</p>
-                        
-                        <p>Unlike her literary predecessors, Hua Cijing shatters the mold with her relentless defiance against fate. Her conflict with the protagonist represents two opposing approaches to shared struggles: radical upheaval versus measured reformation. Their parallel journeys—one dismantling the system, the other striving to mend it—add depth to the narrative, transforming personal tragedy into a broader allegory of power, idealism, and the choices women face in defining their own paths.</p>
-                    </div>
-                </section>
-
-                <!-- The WELL 项目展示区域 -->
-                <section id="the-well-section" class="content-section project-content">
-                    <div class="story-container">
-                        <div class="story-content" id="well-content">
-                            <!-- 文章内容将通过JavaScript动态加载 -->
-                        </div>
-                    </div>
-
-                    <!-- Afterword部分 -->
-                    <h3>Afterword</h3>
-                    <p>This story holds special significance for me, not only as my first attempt at writing in English but as a journey into self-discovery. For years, I excelled at commercial writing - analyzing markets, audience needs, and project requirements. Yet when I finally set aside all commercial considerations and ventured into my own heart, I discovered a well had been there all along.</p>
-                    
-                    <p>In rural China, wells hold ancient mysteries. Every village seems to harbor tales of women who, in moments of despair, leapt into wells, their spirits lingering as haunting presences in the dark waters below.</p>
-                    
-                    <p>As a child, these stories made me fear wells. They seemed to embody life's troubles - like drawing water from their depths, each attempt to resolve one problem only revealed more beneath. But years later, I encountered a story about African village women that changed my perspective. Though NGOs had installed modern water systems in their communities, many women still chose to visit the wells. It was their sanctuary, the one place where they could leave their families and be themselves.</p>
-                    
-                    <p>This revelation transformed my understanding. What I had seen as an endless source of pain was actually a wellspring of solace - for most women, the world itself has often been the source of suffering.</p>
-                    
-                    <p>I created this story because women seem to always be searching for their own wells, as the world beyond belongs to men. As Simone de Beauvoir observed in The Second Sex: "The wonderful thing about man - in adolescence and maturity - is that he is not destined; the word 'destiny' has a different resonance for boys and girls. The more a boy grows and develops, the more he opens his adventure into the world and the more he is called to surpass himself. Meanwhile, the girl will discover that the world is limited, she will learn that she is destined for man, and she will dream not of surpassing herself but of finding happiness."</p>
-                </section>
-
-                <!-- Twin Embroidery Section -->
-                <section id="twin-embroidery-section" class="content-section project-content">
-                    <h3>
-                        <a href="https://www.kuaikanmanhua.com/web/topic/3121/" target="_blank" class="game-title">
-                            Twin Embroidery
-                            <span class="link-icon">⤴</span>
-                        </a>
-                    </h3>
-
-                    <div class="slider-container">
-                        <button class="slider-button prev" aria-label="Previous image">❮</button>
-                        <div class="slider-track">
-                            <div class="slider-image">
-                                <img src="images/twin-embroidery/slide-1.jpg" alt="Twin Embroidery - Scene 1">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/twin-embroidery/slide-2.jpg" alt="Twin Embroidery - Scene 2">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/twin-embroidery/slide-3.jpg" alt="Twin Embroidery - Scene 3">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/twin-embroidery/slide-4.jpg" alt="Twin Embroidery - Scene 4">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/twin-embroidery/slide-5.jpg" alt="Twin Embroidery - Scene 5">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/twin-embroidery/slide-6.jpg" alt="Twin Embroidery - Scene 6">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/twin-embroidery/slide-7.jpg" alt="Twin Embroidery - Scene 7">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/twin-embroidery/slide-8.jpg" alt="Twin Embroidery - Scene 8">
-                            </div>
-                        </div>
-                        <button class="slider-button next" aria-label="Next image">❯</button>
-                    </div>
+  <g class="ink-face-position" opacity="0" transform="translate(-4 -10) translate(151 138) scale(1) translate(-151 -138)">
+    <g class="ink-face">
+      <g class="ink-pupils" fill="white">
+        <g class="ink-eyes"><path class="ink-eye"/><path class="ink-eye"/></g>
+        <path d="M147 143q5 4 10-1" fill="none" stroke="white" stroke-width="2.3"/>
+      </g>
+    </g>
+  </g>
+  <g class="ink-mark" data-ink-mark="idle" opacity="0">
+    <path d="M116 86q9-12 23-14" stroke="white" stroke-width="3" opacity=".8"/>
+    <path d="M253 86q8-12 15-7q5 6-8 11Z" fill="#191919"/>
+    <path d="M41 107q-12-7-12 1q1 6 12 6Z" fill="#191919"/>
+  </g>
+  <g class="ink-mark" data-ink-mark="games" opacity="0" stroke="white" stroke-width="4.5">
+    <path d="M91 115v27m-13-13h26"/>
+    <g fill="white" stroke="none"><circle cx="211" cy="116" r="4.7"/><circle cx="223" cy="129" r="4.7"/><circle cx="199" cy="129" r="4.7"/><circle cx="211" cy="142" r="4.7"/></g>
+    <path d="M83 99q11-8 22-8" stroke-width="3" opacity=".65"/>
+  </g>
+  <g class="ink-mark" data-ink-mark="comics" opacity="0"><path d="M194 99l5-19" stroke="white" stroke-width="4.2"/><circle cx="192" cy="107" r="2.4" fill="white"/></g>
+  <g class="ink-mark" data-ink-mark="writing" opacity="0" stroke="white" stroke-width="2.7">
+    <path d="M151 168v23M81 104q13-7 30-2M81 112q12-5 24-2M189 102q18-5 30 2M196 110q14-4 23 2M83 167q29-8 48 6M171 173q23-14 48-6"/>
+    <path d="M76 91q10-5 22-3" stroke-width="3.2" opacity=".7"/>
+  </g>
+  <g class="ink-mark" data-ink-mark="tools" opacity="0" stroke="white" stroke-width="2.8">
+    <path d="M150 48V66" stroke="#191919" stroke-width="6"/>
+    <rect x="94" y="97" width="114" height="72" rx="23" stroke="white" stroke-width="2.8" opacity=".9"/>
+    <path d="M65 128v14m171-14v14M112 86q9-6 21-6" stroke="white" stroke-width="2.3"/>
+    <path d="M137 179h26" stroke="white" stroke-width="2" opacity=".65"/>
+  </g>
+</svg><button type="button" class="ink-loop-toggle" hidden data-pause="Pause ink animation" data-play="Play ink animation" aria-label="Pause ink animation"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><span class="speech" id="speech" aria-live="polite">Stories can take many forms.</span><a class="doodle-button" href="#games" data-category="0" aria-label="Games"><svg viewBox="0 0 84 76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 24Q15 25 10 44L8 56Q10 69 20 61L32 49h20l12 12Q75 69 76 54L70 34Q66 24 56 24Z"/><path d="M29 33v15M21 40h16"/><circle cx="59" cy="35" r="2.6"/><circle cx="65" cy="43" r="2.6"/><path d="M39 22q2-9 9-8"/></svg><span>Games</span><span class="category-arrow" aria-hidden="true">↗</span></a><a class="doodle-button" href="#comics" data-category="1" aria-label="Comics"><svg viewBox="0 0 84 76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="10" y="9" width="64" height="55" rx="2"/><path d="M10 35h64M43 9v26M18 45q14-5 24 4l-8 8H18Z M51 46l9-6 7 8M56 54l8-1"/></svg><span>Comics</span><span class="category-arrow" aria-hidden="true">↗</span></a><a class="doodle-button" href="#writing" data-category="2" aria-label="Writing"><svg viewBox="0 0 84 76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 19Q27 13 42 22Q59 13 74 19v43Q56 57 42 65Q26 57 10 62Z M42 22v43 M20 33q7-2 13 0M20 43q7-2 13 0M51 33q8-2 13 0M51 43q8-2 13 0"/></svg><span>Writing</span><span class="category-arrow" aria-hidden="true">↗</span></a><a class="doodle-button" href="#tools" data-category="3" aria-label="AI Workflows"><svg viewBox="0 0 84 76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M42 10l6 11 12-2 4 12 12 6-6 10 2 12-13 3-7 11-10-7-10 7-7-11-13-3 2-12-6-10 12-6 4-12 12 2Z"/><circle cx="42" cy="42" r="13"/><path d="M39 41l3 3 6-8"/></svg><span>AI Workflows</span><span class="category-arrow" aria-hidden="true">↗</span></a></div></div></section></section><article class="view game-detail ai-detail" data-view="signal-attenuation" id="signal-attenuation" data-category-parent="tools"><div class="game-toolbar"><a class="secondary" href="https://wellwellwell-m.github.io/SA/" target="_blank" rel="noopener noreferrer">Play demo ↗</a></div><header class="detail-head"><h1 tabindex="-1">Signal Attenuation</h1><p class="project-role">Character design, dialogue rules, cross-turn memory and evaluation; AI-assisted playable prototype.</p></header><figure class="game-art project-visual"><img class="detail-image" src="../portfolio-assets/signal.webp" width="2720" height="1530" alt="Chu Ci in a snowy night"></figure><div class="game-copy" tabindex="0" aria-label="Project details"><div class="project-narrative"><p class="project-note">I wanted AI characters to have motivations of their own and be able to carry a complete story forward, without taking away the player’s freedom to type whatever they wanted.</p><p class="project-note">Sentinel training is one such experiment. The character has a clear goal, but players can refuse, question him or change the subject entirely. I therefore separate plot facts from character judgment: the program records what the player has actually done, while the model decides how the character interprets those actions and expresses his emotions, based on his personality and the current context. For prompting, I designed a layered context-injection mechanism that supplies different reference information according to the current narrative task and what the player has unlocked.</p><p class="project-note">Throughout development, I went through many rounds of testing and iteration on the character’s voice, state accuracy, interactive feedback and story progression. More than having AI accurately repeat its character settings, I want it to surprise me while staying true to them.</p><p class="project-note">I haven’t finished the full storyline yet, but the sentinel in this early web-based conversation really does have a personality and voice of his own. Come and meet him!</p></div><div class="detail-nav"><a href="#natsuko-illustrated">Next project → That Girl</a></div></div></article><article class="view game-detail" data-view="tomorrow-screening" id="tomorrow-screening" data-category-parent="games"><div class="game-toolbar"><a class="secondary" href="https://wellwellwell-m.github.io/tomorrow-screening/" target="_blank" rel="noopener noreferrer">Play demo ↗</a></div><header class="detail-head"><h1 tabindex="-1">Tomorrow Screening</h1><p class="project-role">Original story, script and interactive design; AI-assisted trilingual web demo.</p></header><figure class="game-art project-visual"><img class="detail-image poster" src="../portfolio-assets/tomorrow-cover-final.svg" alt="Tomorrow Screening key art"></figure><div class="game-copy" tabindex="0" aria-label="Project details"><div class="project-narrative"><p class="project-note">I was learning Spanish when I wrote this story. Reading a familiar and interesting story in Spanish was obviously much more appealing to me than memorizing vocabulary.</p><p class="project-note">So I made an interactive novel with Chinese, English and Spanish text, plus English and Spanish voiceovers. You can switch back to Chinese whenever you come across something you don't understand, or keep reading the Chinese text while listening to Spanish. I even graded the vocabulary: words above level 5 are underlined by default, and clicking them reveals their meanings. Honestly, I did learn a few new words. At this point I’m never going to forget that the Spanish word for a screenplay is guion (</p><p class="project-note">There’s another funny detail. I reused the Spanish voices for some of the characters’ English dialogue, so sometimes they speak with a slight Latin American accent. Come to think of it, it actually feels quite authentic...</p></div><div class="detail-nav"><a href="#dreams-of-fuyao">Next project → Dreams of FUYAO</a></div></div></article><article class="view game-detail" data-view="emperor" id="emperor" data-category-parent="games"><div class="game-toolbar"><a class="secondary" href="https://wellwellwell-m.github.io/emperor-timeloop/" target="_blank" rel="noopener noreferrer">Play demo ↗</a></div><header class="detail-head"><h1 tabindex="-1">The Emperor Dies Again Today</h1><p class="project-role">Original story, characters and time-loop mechanics; AI-assisted production and playtesting.</p></header><figure class="game-art project-visual"><img class="detail-image" src="../portfolio-assets/emperor-cover-final.jpg" alt="Final cover artwork"></figure><div class="game-copy" tabindex="0" aria-label="Project details"><div class="project-narrative" style="display:grid;gap:.55em"><p class="project-note">This is my first real text-based game.</p><p class="project-note">Whether I was writing scripts or making comics, I was mostly telling stories through words, with visuals and a little interaction to support them. The Emperor Dies Again Today was my first attempt to make gameplay part of the story itself.</p><p class="project-note">At first, I gave the emperor six actions per day. Playtesting revealed that constantly scheduling his day disrupted the narrative rhythm. In the end, I reduced it to two things a day. The decisions the player makes are not particularly complicated, but the narrative feedback for each choice is much clearer.</p><p class="project-note">As a self-proclaimed believer in the supremacy of the written word, I have always had some reservations about visual novels with multiple choices and endings. Once a character truly has a personality of their own, even the author often struggles to decide what they would do in a given situation. A narrative that can be reloaded at any moment also sacrifices some of its credibility.</p><p class="project-note">The advantage of His Majesty might be that the story itself starts over every day: the emperor reloads his own save. So perhaps I did not succeed in combining gameplay and storytelling; I simply found a story that could be played.</p></div><div class="detail-nav"><a href="#shiguang-mengxing">Next project → Shiguang Mengxing</a></div></div></article><article class="view game-detail ai-detail" data-view="natsuko-illustrated" id="natsuko-illustrated" data-category-parent="tools"><div class="game-toolbar"><a class="secondary" href="https://wellwellwell-m.github.io/natsuko-illustrated/" target="_blank" rel="noopener noreferrer">Try reading ↗</a></div><header class="detail-head"><h1 tabindex="-1">That Girl</h1><p class="project-role">Original short fiction, storyboarding and direction; AI-assisted illustration, Japanese voices and web reading experience.</p></header><div class="game-art project-visual"><div class="game-gallery" data-gallery role="region" aria-roledescription="carousel" aria-label="Cover and selected original illustrations"><figure data-slide="0" role="group" aria-roledescription="slide" aria-label="1 of 8 · That Girl · Cover"><img src="../portfolio-assets/natsuko-cover-titled.png" width="1672" height="941" alt="That Girl · Cover" loading="lazy" decoding="async"></figure><figure data-slide="1" role="group" aria-roledescription="slide" aria-label="2 of 8 · The lost dog" hidden><img src="../portfolio-assets/natsuko-art/24.png" width="1672" height="941" alt="The lost dog" loading="lazy" decoding="async"></figure><figure data-slide="2" role="group" aria-roledescription="slide" aria-label="3 of 8 · The fallen peach" hidden><img src="../portfolio-assets/natsuko-art/20.png" width="1672" height="941" alt="The fallen peach" loading="lazy" decoding="async"></figure><figure data-slide="3" role="group" aria-roledescription="slide" aria-label="4 of 8 · A spoonful of cold water" hidden><img src="../portfolio-assets/natsuko-art/07.png" width="1672" height="941" alt="A spoonful of cold water" loading="lazy" decoding="async"></figure><figure data-slide="4" role="group" aria-roledescription="slide" aria-label="5 of 8 · The dam" hidden><img src="../portfolio-assets/natsuko-art/02.png" width="1672" height="941" alt="The dam" loading="lazy" decoding="async"></figure><figure data-slide="5" role="group" aria-roledescription="slide" aria-label="6 of 8 · I don’t want to tell you" hidden><img src="../portfolio-assets/natsuko-art/30b.png" width="1672" height="941" alt="I don’t want to tell you" loading="lazy" decoding="async"></figure><figure data-slide="6" role="group" aria-roledescription="slide" aria-label="7 of 8 · Ginger" hidden><img src="../portfolio-assets/natsuko-art/05.png" width="1671" height="941" alt="Ginger" loading="lazy" decoding="async"></figure><figure data-slide="7" role="group" aria-roledescription="slide" aria-label="8 of 8 · Down the steps" hidden><img src="../portfolio-assets/natsuko-art/23.png" width="1672" height="941" alt="Down the steps" loading="lazy" decoding="async"></figure><div class="gallery-controls"><button type="button" data-prev aria-label="Previous illustration">←</button><div class="gallery-status"><button type="button" class="gallery-play" data-play data-play-label="Play slideshow" data-pause-label="Pause slideshow" aria-label="Pause slideshow" title="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button><span data-count aria-live="polite">1 / 8</span></div><button type="button" data-next aria-label="Next illustration">→</button></div></div></div><div class="game-copy" tabindex="0" aria-label="Project details"><div class="project-narrative"><p class="project-note">The reason this work is under AI Creations is that I had never intended to write a story like this at all.</p><p class="project-note">At first, I just wanted to use up a few more tokens before the reset, so I switched on Ultra and let the AI run on its own. It gave me a set of illustrations I really liked, and a terrible story...</p><p class="project-note">Of course, after a lengthy overhaul, it has become a work I’m very fond of!</p><p class="project-note">Beyond writing the story, I spent quite a bit of time thinking about how people should experience it: whether to add choices or gameplay, or even let readers freely switch perspectives between the two characters on opposite ends of the phone line.</p><p class="project-note">In the end, I added none of them... Yes, if His Majesty is a story that lends itself to being played, That Girl is a textbook example of one that doesn’t.</p><p class="project-note">But if, like me, you love the retro art style of ’90s anime and enjoy Japanese light novels that seem a little absurd but are light on their feet and emotionally delicate, I think you’ll enjoy this little story too. I now even open the site on my tablet while I work and let it autoplay as background white noise (</p></div><div class="detail-nav"><a href="#writing-workflow">Next project → AI Long-form Writing Workflow</a></div></div></article><article class="view game-detail ai-detail" data-view="writing-workflow" id="writing-workflow" data-category-parent="tools"><header class="detail-head"><h1 tabindex="-1">AI Long-form Writing Workflow</h1><p class="project-role">Built and iterated a workflow for long-form writing, independent editorial review and memory updates.</p></header><div class="game-art workflow-art"><div class="workflow-visual"><div class="workflow-count">147<span> chapters finalized</span></div><h2>A four-step loop</h2><div class="flow"><div class="flow-step"><span>01</span><strong>Assemble context</strong><p>Outline · persona · knowledge access</p></div><div class="flow-step"><span>02</span><strong>Draft</strong><p>Gemini · writing task</p></div><div class="flow-step"><span>03</span><strong>Independent review</strong><p>Continuity · literary editing</p></div><div class="flow-step"><span>04</span><strong>Commit &amp; hand over</strong><p>Final text · summary · next chapter</p></div></div></div></div><div class="game-copy" tabindex="0" aria-label="Project details"><div class="project-narrative"><p class="project-note">I genuinely enjoy exploring the limits of AI writing. After many attempts, I designed a collaborative AI workflow that separates drafting from editorial review to address memory degradation, unintended information leakage, character drift and continuity conflicts in long-form fiction.</p><p class="project-note">By separating character settings, plot state, knowledge boundaries and foreshadowing records, the drafting model receives only the information relevant to its current task. Guided by dedicated instructions, the editor uses the complete settings to review literary quality and continuity. Once a chapter passes review, the continuity records and next-chapter brief are updated.</p><p class="project-note">This workflow has now been used to finalize a novel spanning 147 chapters and roughly a million Chinese characters. In terms of prose quality alone, the AI’s output is not yet up to my own writing standards, but it has reached the average level of the writing team I worked with as lead writer.</p></div><div class="detail-nav"><a href="#signal-attenuation">Next project → Signal Attenuation</a></div></div></article><section id="experience" class="view" data-view="experience"><div class="about-intro"><p class="eyebrow">Selected roles</p><h1 tabindex="-1">Meng Liao</h1><p>AI Narrative Designer · Game Writer</p><p>Over 10 years in storytelling and 5 years in games, including lead writing roles at two game studios.</p><p>I specialize in long-form narrative design, character development and dialogue writing, with experience in interactive storytelling, AI character dialogue training and building creative workflows.</p></div><div class="experience-history" tabindex="0" role="region" aria-labelledby="experience-heading"><div class="section-title"><h2 id="experience-heading">Professional experience</h2></div><article class="experience-row"><p class="date">Feb – Nov 2025</p><div><h3>Cat Food Studio · Lead Writer</h3><p>Early-stage wuxia open-world project: worldbuilding, chronology, main story outline and narrative tone. Built the writing team from scratch, including hiring, training and delivery.</p></div></article><article class="experience-row" id="experience-fuyao"><p class="date">Jul 2021 – Mar 2024</p><div><h3>37Games · Suzhou Firefly · Lead Writer</h3><p>Dreams of FUYAO (launched Nov 2023): rebuilt core character profiles, led and reviewed main story writing, shaped the heroine's growth arc, and led quest-editor implementation with engineering and art.</p><p class="metrics">4-person team · 40 shipped main-story chapters · ~800,000 Chinese characters delivered by the team · 4 romanceable characters</p></div></article><article class="experience-row"><p class="date">Jan – Jun 2021</p><div><h3>Guangzhou Rastar · Narrative Designer</h3><p>Shiguang Mengxing (launched Jan 2022): designed and wrote character card side stories for a stylized mobile RPG.</p></div></article><article class="experience-row"><p class="date">2016 – 2020</p><div><h3>Full-time Author</h3><p>Original serialized fiction, digital comic scripts and short stories.</p></div></article></div></section><section class="view category-view" id="games" data-view="games"><header class="category-heading"><svg viewBox="0 0 84 76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 24Q15 25 10 44L8 56Q10 69 20 61L32 49h20l12 12Q75 69 76 54L70 34Q66 24 56 24Z"/><path d="M29 33v15M21 40h16"/><circle cx="59" cy="35" r="2.6"/><circle cx="65" cy="43" r="2.6"/><path d="M39 22q2-9 9-8"/></svg><div><p class="eyebrow">01 / COLLECTION</p><h1 tabindex="-1">Games</h1><p>Shipped games, interactive novels and indie prototypes</p></div></header><div class="category-cards"><a class="category-card" href="#dreams-of-fuyao"><article class="collection-item"><div class="category-card-art commercial-cover"><img src="../portfolio-assets/fuyao-final-keyart.png" loading="lazy" decoding="async" alt="Dreams of FUYAO official Jiangnan artwork"></div><div class="category-card-copy"><span class="eyebrow">Released · Lead writer</span><h2>Dreams of FUYAO</h2><p>From academy to court: the rise of a straight-A girl in an ancient world.</p></div></article></a><article class="category-card multi-action" data-project="emperor"><div class="collection-item"><div class="category-card-art"><img src="../portfolio-assets/emperor-cover-final.jpg" loading="lazy" alt=""></div><div class="category-card-copy"><span class="eyebrow">Time-loop mystery adventure game</span><h2><a class="card-link" href="#emperor">The Emperor Dies Again Today</a></h2><p>Every day at the hour of the Rooster, His Majesty dies right on schedule.</p><a class="direct-play" href="https://wellwellwell-m.github.io/emperor-timeloop/" target="_blank" rel="noopener noreferrer" aria-label="Play The Emperor Dies Again Today">Play ↗</a></div></div></article><a class="category-card" href="#shiguang-mengxing"><article class="collection-item"><div class="category-card-art commercial-cover"><img src="../portfolio-assets/shiguang-keyart-final.png" loading="lazy" decoding="async" alt="Shiguang Mengxing official train artwork"></div><div class="category-card-copy"><span class="eyebrow">Released · Narrative designer</span><h2>Shiguang Mengxing</h2><p>A simple, lighthearted anime-style card game.</p></div></article></a><article class="category-card multi-action" data-project="tomorrow-screening"><div class="collection-item"><div class="category-card-art"><img src="../portfolio-assets/tomorrow-cover-final.svg" loading="lazy" alt=""></div><div class="category-card-copy"><span class="eyebrow">Trilingual adventure game</span><h2><a class="card-link" href="#tomorrow-screening">Tomorrow Screening</a></h2><p>The film you spent five years writing is announced. Your name is missing.</p><a class="direct-play" href="https://wellwellwell-m.github.io/tomorrow-screening/" target="_blank" rel="noopener noreferrer" aria-label="Play Tomorrow Screening">Play ↗</a></div></div></article></div></section><section class="view category-view" id="comics" data-view="comics"><header class="category-heading"><svg viewBox="0 0 84 76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="10" y="9" width="64" height="55" rx="2"/><path d="M10 35h64M43 9v26M18 45q14-5 24 4l-8 8H18Z M51 46l9-6 7 8M56 54l8-1"/></svg><div><p class="eyebrow">02 / COLLECTION</p><h1 tabindex="-1">Comics</h1><p>Three serialized comics and their creative notes</p></div></header><div class="category-cards"><a class="category-card" href="#twin-embroidery"><article class="collection-item"><div class="category-card-art"><img src="../portfolio-assets/twin-embroidery-cover-800.png" srcset="../portfolio-assets/twin-embroidery-cover-400.png 400w, ../portfolio-assets/twin-embroidery-cover-800.png 800w, ../portfolio-assets/twin-embroidery-cover-1200.png 1200w" sizes="(max-width: 608px) 28vw, min(30vw, 40vh)" width="800" height="1200" loading="lazy" alt=""></div><div class="category-card-copy"><span class="eyebrow">Serialized comic</span><h2>Twin Embroidery</h2><p>Contemporary career drama</p></div></article></a><a class="category-card" href="#glorious-girl-band"><article class="collection-item"><div class="category-card-art"><img src="images/glorious-girl-band/slide-1.jpg" loading="lazy" alt=""></div><div class="category-card-copy"><span class="eyebrow">Serialized comic</span><h2>The Glorious Girl Band</h2><p>Historical fantasy rock band</p></div></article></a><a class="category-card" href="#letter-in-the-night-rain"><article class="collection-item"><div class="category-card-art"><img src="images/letter-night-rain/slide-1.jpg" loading="lazy" alt=""></div><div class="category-card-copy"><span class="eyebrow">Serialized comic</span><h2>A Letter in the Night Rain</h2><p>Historical political drama</p></div></article></a></div></section><section class="view category-view" id="writing" data-view="writing"><header class="category-heading"><svg viewBox="0 0 84 76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 19Q27 13 42 22Q59 13 74 19v43Q56 57 42 65Q26 57 10 62Z M42 22v43 M20 33q7-2 13 0M20 43q7-2 13 0M51 33q8-2 13 0M51 43q8-2 13 0"/></svg><div><p class="eyebrow">03 / COLLECTION</p><h1 tabindex="-1">Writing</h1><p>Three short stories illustrating my personal writing style</p></div></header><div class="category-cards"><a class="category-card" href="#grandpa"><article class="collection-item"><div class="category-card-art"><div class="paper-book"><svg viewBox="0 0 100 85" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M23 59h54v8H23zM31 59V36h38v23M28 36l22-20 22 20M42 59V46h16v13"/><path d="M14 55q-6-12 6-18M86 55q6-12-6-18"/></svg><strong>Grandpa’s Favorite Consort</strong><span class="book-byline">MENG LIAO</span></div></div><div class="category-card-copy"><span class="eyebrow">Chinese high-concept short story</span><p>I ended up in an imperial harem. The emperor turned out to be my grandpa.</p></div></article></a><a class="category-card" href="#signal-story"><article class="collection-item"><div class="category-card-art"><div class="paper-book"><svg viewBox="0 0 100 85" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 45h14l8-19 12 38 10-29 7 10h23M12 72h76"/><circle cx="79" cy="18" r="4"/><path d="M79 9v-5M79 32v-5M70 18h-5M93 18h-5"/></svg><strong>Signal Attenuation</strong><span class="book-byline">MENG LIAO</span></div></div><div class="category-card-copy"><span class="eyebrow">Chinese sci-fi short story</span><p>When the first extraterrestrial message arrived, I was eating an orange.</p></div></article></a><a class="category-card" href="#katrina"><article class="collection-item"><div class="category-card-art"><div class="paper-book"><svg viewBox="0 0 100 85" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M50 71V39M50 59Q33 58 24 43Q43 43 50 54M50 65Q65 49 77 51Q71 64 50 67"/><path d="M50 25Q39 13 34 24Q29 35 43 37Q44 50 54 44Q64 39 59 32Q72 23 61 19Q54 17 50 25Z"/><circle cx="50" cy="32" r="3"/></svg><strong>Katrina</strong><span class="book-byline">MENG LIAO</span></div></div><div class="category-card-copy"><span class="eyebrow">English short story · Style study</span><p>Nine years after her husband dies, a young woman asks to bury her mother beside him.</p></div></article></a></div></section><section class="view category-view" id="tools" data-view="tools"><header class="category-heading"><svg viewBox="0 0 84 76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M42 10l6 11 12-2 4 12 12 6-6 10 2 12-13 3-7 11-10-7-10 7-7-11-13-3 2-12-6-10 12-6 4-12 12 2Z"/><circle cx="42" cy="42" r="13"/><path d="M39 41l3 3 6-8"/></svg><div><p class="eyebrow">04 / COLLECTION</p><h1 tabindex="-1">AI Workflows</h1><p>AI dialogue training, multimedia storytelling and workflow development</p></div></header><div class="category-cards"><article class="category-card multi-action" data-project="signal-attenuation"><div class="collection-item"><div class="category-card-art"><img src="../portfolio-assets/signal.webp" loading="lazy" alt=""><span class="signal-cover-title" aria-hidden="true"><strong>信号衰减</strong><small>SIGNAL ATTENUATION</small></span></div><div class="category-card-copy"><span class="eyebrow">AI dialogue · Evaluation</span><h2><a class="card-link" href="#signal-attenuation">Signal Attenuation</a></h2><p>I want players to feel like they are talking to a real, charming person.</p><a class="direct-play" href="https://wellwellwell-m.github.io/SA/" target="_blank" rel="noopener noreferrer" aria-label="Play Signal Attenuation">Play ↗</a></div></div></article><article class="category-card multi-action" data-project="natsuko-illustrated"><div class="collection-item"><div class="category-card-art"><img src="../portfolio-assets/natsuko-cover-titled.png" width="1672" height="941" loading="lazy" decoding="async" alt=""></div><div class="category-card-copy"><span class="eyebrow">Japanese-style visual novel</span><h2><a class="card-link" href="#natsuko-illustrated">That Girl</a></h2><p>The summer she turns twenty, Natsuko receives a phone call from another Natsuko.</p><a class="direct-play" href="https://wellwellwell-m.github.io/natsuko-illustrated/" target="_blank" rel="noopener noreferrer" aria-label="Try reading That Girl">Try reading ↗</a></div></div></article><a class="category-card" href="#writing-workflow"><article class="collection-item"><div class="category-card-art workflow-preview"><div class="workflow-mini" aria-hidden="true"><strong class="workflow-count">147<span> chapters finalized</span></strong><div class="workflow-mini-grid"><span><b>01</b>Context</span><span><b>02</b>Draft</span><span><b>03</b>Review</span><span><b>04</b>Commit</span></div><small>↻ Next chapter</small></div></div><div class="category-card-copy"><span class="eyebrow">Creative tooling</span><h2>AI Long-form Writing Workflow</h2><p>An experiment exploring the boundaries of AI writing.</p></div></article></a></div></section><article class="view archive-detail game-detail" id="dreams-of-fuyao" data-view="dreams-of-fuyao" data-category-parent="games"><div class="game-toolbar"><a class="secondary" href="https://fyym.37.com.cn/" target="_blank" rel="noopener noreferrer">View published work ↗</a></div><header class="detail-head"><h1 tabindex="-1">Dreams of FUYAO</h1><p class="project-role">37Games · Suzhou Firefly | July 2021–March 2024, Narrative Designer to Lead Writer.</p></header><figure class="game-art"><img src="../portfolio-assets/fuyao-final-keyart.png" loading="lazy" decoding="async" alt="Dreams of FUYAO official Jiangnan artwork"></figure><div class="game-copy" tabindex="0" aria-label="Project details"><div class="archive-body"><p class="project-note">On Dreams of FUYAO, I helped rebuild the core character settings, was the principal writer for the heroine’s journey from Nanshan Academy to the imperial court, and coordinated the romance arcs of four love interests. I also configured story events in the quest editor and worked with programmers and artists to bring the scenes to life in-game.</p><p class="project-note">I subsequently became lead writer, working with a four-person writing team to ship 40 main-story chapters and deliver around 800,000 Chinese characters in total. I also established writing guidelines for all in-game text.</p><p class="project-note">When I write a novel, I am its sole creator. In a game, even two consecutive sections of the same storyline may be written by different people. It is the lead writer’s job to maintain a consistent narrative tone and ensure players recognize the same character across different writers’ work.</p><p class="project-note">Later, when I built my AI long-form fiction workflow, I carried over what I had learned about collaborative writing, character consistency and editorial review. Only this time, the other writer was AI.</p></div><div class="detail-nav"><a href="#emperor">Next project → The Emperor Dies Again Today</a></div></div></article><article class="view archive-detail game-detail" id="shiguang-mengxing" data-view="shiguang-mengxing" data-category-parent="games"><div class="game-toolbar"><a class="secondary" href="https://www.taptap.cn/app/167416" target="_blank" rel="noopener noreferrer">View published work ↗</a></div><header class="detail-head"><h1 tabindex="-1">Shiguang Mengxing</h1><p class="project-role">Guangzhou Rastar | January–June 2021, Narrative Designer.</p></header><figure class="game-art"><img src="../portfolio-assets/shiguang-keyart-final.png" loading="lazy" decoding="async" alt="Shiguang Mengxing official train artwork"></figure><div class="game-copy" tabindex="0" aria-label="Project details"><div class="archive-body"><p class="project-note">This was my first game project after leaving full-time writing. I designed and wrote side stories for the character cards in an anime-inspired mobile RPG.</p><p class="project-note">Before then, my stories could go wherever my imagination took them. Apart from discussing the difficulty of realizing certain panels with the illustrator, I had few constraints. Games were completely different: I had to consider how a scene could be presented, art production costs, gameplay, balancing and even the production schedule. Next to all of those things, text really did seem to be the cheapest thing to change.</p><p class="project-note">The demanding work nearly killed me, but it certainly helped me master more storytelling techniques.</p></div><div class="detail-nav"><a href="#tomorrow-screening">Next project → Tomorrow Screening</a></div></div></article><article class="view archive-detail" id="twin-embroidery" data-view="twin-embroidery" data-category-parent="comics"><div class="comic-toolbar"><a class="secondary" href="https://www.kuaikanmanhua.com/web/topic/3121/" target="_blank" rel="noopener noreferrer">View published work ↗</a></div><header class="detail-head"><h1 tabindex="-1">Twin Embroidery</h1><div class="comic-meta"><span aria-hidden="true" class="meta-divider">/</span><p class="project-role">Comic script · Original story</p></div></header><div class="comic-gallery" data-gallery aria-label="Comic sample pages"><figure data-slide="0"><img src="images/twin-embroidery/slide-1.jpg" alt="Twin Embroidery - Scene 1" loading="lazy"></figure><figure data-slide="1" hidden><img src="images/twin-embroidery/slide-2.jpg" alt="Twin Embroidery - Scene 2" loading="lazy"></figure><figure data-slide="2" hidden><img src="images/twin-embroidery/slide-3.jpg" alt="Twin Embroidery - Scene 3" loading="lazy"></figure><figure data-slide="3" hidden><img src="images/twin-embroidery/slide-4.jpg" alt="Twin Embroidery - Scene 4" loading="lazy"></figure><figure data-slide="4" hidden><img src="images/twin-embroidery/slide-5.jpg" alt="Twin Embroidery - Scene 5" loading="lazy"></figure><figure data-slide="5" hidden><img src="images/twin-embroidery/slide-6.jpg" alt="Twin Embroidery - Scene 6" loading="lazy"></figure><figure data-slide="6" hidden><img src="images/twin-embroidery/slide-7.jpg" alt="Twin Embroidery - Scene 7" loading="lazy"></figure><figure data-slide="7" hidden><img src="images/twin-embroidery/slide-8.jpg" alt="Twin Embroidery - Scene 8" loading="lazy"></figure><div class="gallery-controls"><button type="button" data-prev aria-label="Previous page">←</button><div class="gallery-status"><button type="button" class="gallery-play" data-play data-play-label="Play slideshow" data-pause-label="Pause slideshow" aria-label="Pause slideshow" title="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button><span data-count aria-live="polite">1 / 8</span></div><button type="button" data-next aria-label="Next page">→</button></div></div><div class="comic-copy" tabindex="0" aria-label="Creator’s notes"><div class="archive-body">
 
                     <div class="introduction">
                         <h3>Note</h3>
                         <p>Among all Chinese cities, Suzhou holds a special place in my heart as the one that best embodies traditional classical beauty.</p>
-                        
+
                         <p>After embarking on my digital nomad journey, I planned to spend a year in Suzhou, seeking inspiration from the city. This decision eventually led to the creation of Twin Embroidery, a work centered around the art of Suzhou double-sided embroidery.</p>
-                        
+
                         <p>This ancient and remarkable craft allows masters to use incredibly fine threads to create two distinct yet equally intricate images on opposite sides of a single piece of silk. The technique beautifully mirrors the theme of my story: a seemingly strong woman unable to escape the shadows of her past. She initially learns double-sided embroidery in the hope of stitching a new self over her scarred past.</p>
-                        
+
                         <p>However, like the two sides of an embroidered piece, she comes to understand that both her strength and her scars are integral to who she is. Through love and art, she ultimately learns to embrace her whole self.</p>
                     </div>
-                </section>
-
-                <!-- The Glorious Girl Band Section -->
-                <section id="glorious-girl-band-section" class="content-section project-content">
-                    <h3>
-                        <a href="https://www.manmanapp.com/comic-1403985.html" target="_blank" class="game-title">
-                            The Glorious Girl Band
-                            <span class="link-icon">⤴</span>
-                        </a>
-                    </h3>
-
-                    <div class="slider-container">
-                        <button class="slider-button prev" aria-label="Previous image">❮</button>
-                        <div class="slider-track">
-                            <div class="slider-image">
-                                <img src="images/glorious-girl-band/slide-1.jpg" alt="The Glorious Girl Band - Scene 1">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/glorious-girl-band/slide-2.jpg" alt="The Glorious Girl Band - Scene 2">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/glorious-girl-band/slide-3.jpg" alt="The Glorious Girl Band - Scene 3">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/glorious-girl-band/slide-4.jpg" alt="The Glorious Girl Band - Scene 4">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/glorious-girl-band/slide-5.jpg" alt="The Glorious Girl Band - Scene 5">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/glorious-girl-band/slide-6.jpg" alt="The Glorious Girl Band - Scene 6">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/glorious-girl-band/slide-7.jpg" alt="The Glorious Girl Band - Scene 7">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/glorious-girl-band/slide-8.jpg" alt="The Glorious Girl Band - Scene 8">
-                            </div>
-                        </div>
-                        <button class="slider-button next" aria-label="Next image">❯</button>
-                    </div>
+                </div><div class="detail-nav"><a href="#glorious-girl-band">Next work → The Glorious Girl Band</a></div></div></article><article class="view archive-detail" id="glorious-girl-band" data-view="glorious-girl-band" data-category-parent="comics"><div class="comic-toolbar"><a class="secondary" href="https://www.manmanapp.com/comic-1403985.html" target="_blank" rel="noopener noreferrer">View published work ↗</a></div><header class="detail-head"><h1 tabindex="-1">The Glorious Girl Band</h1><div class="comic-meta"><span aria-hidden="true" class="meta-divider">/</span><p class="project-role">Comic script · Original story</p></div></header><div class="comic-gallery" data-gallery aria-label="Comic sample pages"><figure data-slide="0"><img src="images/glorious-girl-band/slide-1.jpg" alt="The Glorious Girl Band - Scene 1" loading="lazy"></figure><figure data-slide="1" hidden><img src="images/glorious-girl-band/slide-2.jpg" alt="The Glorious Girl Band - Scene 2" loading="lazy"></figure><figure data-slide="2" hidden><img src="images/glorious-girl-band/slide-3.jpg" alt="The Glorious Girl Band - Scene 3" loading="lazy"></figure><figure data-slide="3" hidden><img src="images/glorious-girl-band/slide-4.jpg" alt="The Glorious Girl Band - Scene 4" loading="lazy"></figure><figure data-slide="4" hidden><img src="images/glorious-girl-band/slide-5.jpg" alt="The Glorious Girl Band - Scene 5" loading="lazy"></figure><figure data-slide="5" hidden><img src="images/glorious-girl-band/slide-6.jpg" alt="The Glorious Girl Band - Scene 6" loading="lazy"></figure><figure data-slide="6" hidden><img src="images/glorious-girl-band/slide-7.jpg" alt="The Glorious Girl Band - Scene 7" loading="lazy"></figure><figure data-slide="7" hidden><img src="images/glorious-girl-band/slide-8.jpg" alt="The Glorious Girl Band - Scene 8" loading="lazy"></figure><div class="gallery-controls"><button type="button" data-prev aria-label="Previous page">←</button><div class="gallery-status"><button type="button" class="gallery-play" data-play data-play-label="Play slideshow" data-pause-label="Pause slideshow" aria-label="Pause slideshow" title="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button><span data-count aria-live="polite">1 / 8</span></div><button type="button" data-next aria-label="Next page">→</button></div></div><div class="comic-copy" tabindex="0" aria-label="Creator’s notes"><div class="archive-body">
 
                     <div class="introduction">
                         <h3>Note</h3>
                         <p>The Glorious Girl Band is my first serialized comic, born from a simple yet bold idea: a rock band of talented young women in ancient China.</p>
-                        
+
                         <p>Set in an idealized historical world free from traditional constraints, the story follows seven uniquely gifted girls as they come together to form an unconventional, wonderfully chaotic band. Their adventures weave Chinese tradition with the raw energy of rock music, creating something entirely fresh and unexpected.</p>
-                        
+
                         <p>This isn't a story about oppression or struggle—it's a celebration of creativity, friendship, and the sheer joy of making music together. While such freedom might exist only in this fantasy world, that's precisely why I wanted these characters to shine as brightly as possible on their imaginary stage.</p>
-                        
+
                         <p>They roar their songs to the world—not as cries of despair, but with a power that sometimes moves me to tears even more deeply than sorrow.</p>
                     </div>
-                </section>
-
-                <!-- A Letter in the Night Rain Section -->
-                <section id="letter-in-the-night-rain-section" class="content-section project-content">
-                    <h3>
-                        <a href="https://www.iqiyi.com/manhua/detail_18yzmpfm5x.html" target="_blank" class="game-title">
-                            A Letter in the Night Rain
-                            <span class="link-icon">⤴</span>
-                        </a>
-                    </h3>
-
-                    <div class="slider-container">
-                        <button class="slider-button prev" aria-label="Previous image">❮</button>
-                        <div class="slider-track">
-                            <div class="slider-image">
-                                <img src="images/letter-night-rain/slide-1.jpg" alt="A Letter in the Night Rain - Scene 1">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/letter-night-rain/slide-2.jpg" alt="A Letter in the Night Rain - Scene 2">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/letter-night-rain/slide-3.jpg" alt="A Letter in the Night Rain - Scene 3">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/letter-night-rain/slide-4.jpg" alt="A Letter in the Night Rain - Scene 4">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/letter-night-rain/slide-5.jpg" alt="A Letter in the Night Rain - Scene 5">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/letter-night-rain/slide-6.jpg" alt="A Letter in the Night Rain - Scene 6">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/letter-night-rain/slide-7.jpg" alt="A Letter in the Night Rain - Scene 7">
-                            </div>
-                            <div class="slider-image">
-                                <img src="images/letter-night-rain/slide-8.jpg" alt="A Letter in the Night Rain - Scene 8">
-                            </div>
-                        </div>
-                        <button class="slider-button next" aria-label="Next image">❯</button>
-                    </div>
+                </div><div class="detail-nav"><a href="#letter-in-the-night-rain">Next work → A Letter in the Night Rain</a></div></div></article><article class="view archive-detail" id="letter-in-the-night-rain" data-view="letter-in-the-night-rain" data-category-parent="comics"><div class="comic-toolbar"><a class="secondary" href="https://manhua.iqiyi.com/comic/detail?comicId=248050070&amp;episodeId=1169950170&amp;from=" target="_blank" rel="noopener noreferrer">View published work ↗</a></div><header class="detail-head"><h1 tabindex="-1">A Letter in the Night Rain</h1><div class="comic-meta"><span aria-hidden="true" class="meta-divider">/</span><p class="project-role">Comic script · Original story</p></div></header><div class="comic-gallery" data-gallery aria-label="Comic sample pages"><figure data-slide="0"><img src="images/letter-night-rain/slide-1.jpg" alt="A Letter in the Night Rain - Scene 1" loading="lazy"></figure><figure data-slide="1" hidden><img src="images/letter-night-rain/slide-2.jpg" alt="A Letter in the Night Rain - Scene 2" loading="lazy"></figure><figure data-slide="2" hidden><img src="images/letter-night-rain/slide-3.jpg" alt="A Letter in the Night Rain - Scene 3" loading="lazy"></figure><figure data-slide="3" hidden><img src="images/letter-night-rain/slide-4.jpg" alt="A Letter in the Night Rain - Scene 4" loading="lazy"></figure><figure data-slide="4" hidden><img src="images/letter-night-rain/slide-5.jpg" alt="A Letter in the Night Rain - Scene 5" loading="lazy"></figure><figure data-slide="5" hidden><img src="images/letter-night-rain/slide-6.jpg" alt="A Letter in the Night Rain - Scene 6" loading="lazy"></figure><figure data-slide="6" hidden><img src="images/letter-night-rain/slide-7.jpg" alt="A Letter in the Night Rain - Scene 7" loading="lazy"></figure><figure data-slide="7" hidden><img src="images/letter-night-rain/slide-8.jpg" alt="A Letter in the Night Rain - Scene 8" loading="lazy"></figure><div class="gallery-controls"><button type="button" data-prev aria-label="Previous page">←</button><div class="gallery-status"><button type="button" class="gallery-play" data-play data-play-label="Play slideshow" data-pause-label="Pause slideshow" aria-label="Pause slideshow" title="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button><span data-count aria-live="polite">1 / 8</span></div><button type="button" data-next aria-label="Next page">→</button></div></div><div class="comic-copy" tabindex="0" aria-label="Creator’s notes"><div class="archive-body">
 
                     <div class="introduction">
                         <h3>Note</h3>
                         <p>A Letter in the Night Rain draws inspiration from Li Shangyin's classical Tang dynasty poem of the same title:</p>
-                        
+
                         <blockquote>
                             <div class="chinese-poem">
                                 君问归期未有期， 巴山夜雨涨秋池。<br>
@@ -401,221 +82,644 @@
                                 And speak of this night rain on Mount Ba?
                             </div>
                         </blockquote>
-                        
+
                         <p>The comic expands the poem's yearning and melancholy into a political drama set in ancient China. Each chapter opens with an excerpt from a letter written on a rainy night, serving both as a chapter summary and thematic framework. The story begins thus:</p>
-                        
+
                         <blockquote class="letter">
                             <span class="chinese-text">凌弟台鉴，寒灯夜雨，怀人倍切。愚兄凭窗而叹，忆及明成十年与弟京郊初晤，竟恍然如昨。</span>
                             Dear Brother Ling, On this rainy night, by the cold lamp's light, my longing for you grows ever deeper. As I lean against the window, lost in thought, I recall our first meeting on the outskirts of the capital ten years ago—it feels like only yesterday...
                         </blockquote>
-                        
+
                         <p>This nested narrative structure allows the letter to unfold gradually across time, each carefully chosen phrase revealing a crucial moment as two close friends grow apart.</p>
-                        
+
                         <p>At its heart, this is a story about kindred spirits—two like-minded friends ultimately separated by their different political ideals. After they both achieve their ambitions, one writes this letter in an attempt to salvage their friendship, unaware it would become his final words.</p>
                     </div>
-                </section>
-
-                <!-- In Life, Two Words: Xiu Xian Section -->
-                <section id="xiu-xian-section" class="content-section project-content">
-                    <h3>
-                        <a href="https://www.migu.cn/read/detail/1200300000000162852.html" target="_blank" class="game-title">
-                            In Life, Two Words: Xiu Xian
-                            <span class="link-icon">⤴</span>
-                        </a>
-                    </h3>
-
-                    <!-- 封面图片区域 -->
-                    <div class="novel-cover">
-                        <img src="images/xiu-xian/cover.jpg" alt="Xiu Xian novel cover">
-                        <div class="introduction">
-                            <h3>Overview</h3>
-                            <p>After joining the Yunlai Sect, Xia Fan finally heard his fellow disciples discussing the mysteries of the Two-Character Cultivation Mantra—a unique, two-word principle said to guide one's path to enlightenment. It was the ultimate opportunity, enough to drive all cultivators mad. Only true prodigies, chosen by Heaven, could comprehend their own mantra.</p>
-
-                            <p>Within the entire Yunlai Sect, only the noble and otherworldly senior sister had been blessed with such a destiny.</p>
-
-                            <p>"So, what is the Two-Character Cultivation Mantra of our noble and otherworldly senior sister?" Xia Fan asked.</p>
-
-                            <p style="margin-bottom: 2em;">Senior brother: "Slaughter pigs."</p>
-
-                            <p>In this unconventional cultivation world, there exists a fateful opportunity known as the Two-Character Cultivation Mantra. By following its guidance, one can rapidly advance their cultivation and ascend to immortality. Yet every mantra, though unique, is seen as a curse. It forces the kind-hearted to kill, the loyal to betray, and the affectionate to forget love.</p>
-
-                            <p>"Can Heaven truly be wrong?"</p>
-
-                            <p>Told with a lighthearted tone, this story follows a group of idealistic youths as they struggle against the burning flames of destiny, using nothing but their courage, conviction, and mortal flesh to challenge the will of Heaven.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- About Section -->
-                <section id="about-section" class="content-section project-content">
-                    <!-- 工作经历 -->
-                    <div class="about-card">
-                        <h2>Experience</h2>
-                        <div class="experience-item">
-                            <div class="year">2021-2024</div>
-                            <div class="job-title">37 Games | Narrative Team Lead </div>
-                            <div class="project-name">Dreams of FUYAO, MMORPG</div>
-                        </div>
-                        <div class="experience-item">
-                            <div class="year">2016-2020</div>
-                            <div class="job-title">Full-time Writer | Comic Script Writer & Novelist</div>
-                        </div>
-                    </div>
-
-                    <!-- 联系方式 -->
-                    <div class="about-card">
-                        <h2>Contact</h2>
-                        <div class="contact-info">
-                            <div class="contact-item">
-                                <i class="fas fa-envelope"></i>
-                                <a href="mailto:luisemeng1994@gmail.com">luisemeng1994@gmail.com</a>
-                            </div>
-                            <div class="contact-item">
-                                <i class="fas fa-phone"></i>
-                                <span>+86 182-7091-7675</span>
-                            </div>
-                            <div class="contact-item">
-                                <i class="fas fa-link"></i>
-                                <a href="https://bsky.app/profile/luisemeng.bsky.social" target="_blank">@luisemeng.bsky.social</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- More Writing Samples Section -->
-                <section id="more-samples-section" class="content-section project-content">
-                    <!-- 第一个故事 -->
-                    <h3>日式轻小说</h3>
-                    <div class="story-container">
-                        <div class="story-content" id="story-content-1">
-                            <!-- 内容将通过JavaScript动态加载 -->
-                        </div>
-                    </div>
-
-                    <!-- 第二个故事 -->
-                    <h3>欧风软科幻</h3>
-                    <div class="story-container">
-                        <div class="story-content" id="story-content-2">
-                            <!-- 内容将通过JavaScript动态加载 -->
-                        </div>
-                    </div>
-
-                    <!-- 第三个故事 -->
-                    <h3>古风吐槽</h3>
-                    <div class="story-container">
-                        <div class="story-content" id="story-content-3">
-                            <!-- 内容将通过JavaScript动态加载 -->
-                        </div>
-                    </div>
-
-                    <!-- 第四个故事 -->
-                    <h3>古风正剧</h3>
-                    <div class="story-container">
-                        <div class="story-content" id="story-content-4">
-                            <!-- 内容将通过JavaScript动态加载 -->
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </main>
-    </div>
-
-    <!-- JavaScript代码部分 -->
-    <script>
-        // 获取所有需要的元素
-        const homeLink = document.getElementById('home-link');
-        const scrollContainer = document.querySelector('.scroll-container');
-        const contentSections = document.querySelectorAll('.content-section');
-        const menuLinks = document.querySelectorAll('.menu-link');
-
-        // 显示主页内容的函数
-        function showHome() {
-            // 显示塞尔达图片
-            scrollContainer.style.display = 'block';
-            // 隐藏所有项目内容
-            contentSections.forEach(section => {
-                section.classList.remove('active');
-            });
-            // 移除所有菜单项的激活状态
-            menuLinks.forEach(link => {
-                link.classList.remove('active');
-            });
-        }
-
-        // 点击个人介绍时返回主页
-        homeLink.addEventListener('click', showHome);
-
-        // 修改菜单点击事件处理
-        document.querySelectorAll('.menu-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                
-                // 隐藏塞尔达图片
-                scrollContainer.style.display = 'none';
-                
-                // 移除所有链接和区块的active类
-                menuLinks.forEach(l => l.classList.remove('active'));
-                contentSections.forEach(section => {
-                    section.classList.remove('active');
-                });
-                
-                // 为点击的链接添加active类
-                link.classList.add('active');
-                
-                // 显示对应的区块
-                const sectionId = link.getAttribute('href').substring(1) + '-section';
-                const section = document.getElementById(sectionId);
-                if (section) {
-                    section.classList.add('active');
-                    // 如果是The WELL页面，加载内容
-                    if (sectionId === 'the-well-section') {
-                        loadStoryContent();
-                    }
-                }
-            });
-        });
-
-        // 初始显示主页
-        showHome();
-
-        // 重启游戏按钮功能
-        document.querySelector('.restart-btn')?.addEventListener('click', () => {
-            const gameFrame = document.getElementById('game-frame');
-            // 通过重新加载iframe来重启游戏
-            gameFrame.src = gameFrame.src;
-        });
-
-        // 添加加载故事内容的函数
-        async function loadStoryContent() {
-            try {
-                const response = await fetch('content/well-content.html');
-                
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                
-                const content = await response.text();
-                
-                // 简化HTML结构，移除作者信息
-                const formattedContent = `
-                    <div class="story-content">
-                        <h1>The WELL</h1>
-                        ${content.split('\n\n').map(paragraph => 
-                            paragraph.trim() ? `<p>${paragraph.trim()}</p>` : ''
-                        ).join('')}
-                    </div>
-                `;
-                
-                document.getElementById('well-content').innerHTML = formattedContent;
-                
-            } catch (error) {
-                console.error('Error loading story content:', error);
-                document.getElementById('well-content').innerHTML = 
-                    `<p>Error loading content: ${error.message}</p>`;
-            }
-        }
-    </script>
-    <script src="./js/slider.js"></script>
-    <script src="./js/main.js"></script>
-</body>
-</html>
+                </div><div class="detail-nav"><a href="#twin-embroidery">Next work → Twin Embroidery</a></div></div></article><article class="view archive-detail" id="grandpa" data-view="grandpa" data-category-parent="writing"><header class="detail-head"><h1 tabindex="-1">Grandpa’s Favorite Consort</h1><p class="eyebrow" lang="zh-CN">姥爷的宠妃</p><aside data-author-note="grandpa" lang="en"><h2 class="author-note-heading">Author’s Note</h2>
+<p>When I was a child, there was a pioneering time-travel novel called The Pharaoh’s Favorite Consort.</p>
+<p>By the time I grew up, I had forgotten what the book was about. Only its title remained seared into my lungs.</p>
+<p>At one point I grew tired of the palace-intrigue stories popular at the time. That title came back to me, and out of a somewhat rebellious impulse, I came up with this story...</p>
+<p>As a short story written without commercial considerations, it bears the unmistakable mark of the author’s personal taste: taking any grand, solemn or dramatic premise and deconstructing it into the little things of everyday life. But deconstruction alone does not make a story, so in the end I gave it another question to explore.</p>
+<p>If you like this story too, the author will be very happy, because I’ll finally have found someone with the same terrible taste :)</p>
+</aside></header><div class="archive-body" tabindex="0" role="region" aria-label="Story text"><div class="reading-prose" lang="zh-CN">
+<h2 class="story-chapter">【1】</h2>
+<p>我穿越到大梁的第四十三天，被贵妃叫人按在长凳上打板子。</p>
+<p>起因实在不值一提。昨日御花园里下了场雨，我走路时没留神，踩进一处水洼，溅起来的泥点子弄脏了贵妃娘娘的裙摆。原本赔个罪也就罢了，偏偏同行的秀女中有个与我不大对付的，趁机说我平日便对娘娘多有不敬，贵妃听完，决定新账旧账一并算了。</p>
+<p>我挨到第十二下的时候，已经开始后悔自己为什么没有在选秀的第一轮就装个瘸子。</p>
+<p>正哭着，外头忽然有人通传，说皇上来了。打我的嬷嬷连忙搁下板子，贵妃也起身迎了过去。我趴在长凳上，勉强抬起头，想看看这位一把年纪还要广选秀女的老皇帝究竟长什么样。</p>
+<p>这一看，我连哭都忘了。</p>
+<p>老头有些胖，头发花白，走路时习惯将两只手背在身后，左边眉毛上还有一道浅浅的疤。我姥爷也有这么一道疤，他总说是年轻时见义勇为留下的，后来我姥姥告诉我，他小时候偷人家地里的西瓜，被狗撵得撞在了树上。</p>
+<p>贵妃正娇滴滴地同皇帝说话，我越过她的肩膀，又仔细看了一眼，实在没忍住，喊了一声姥爷。</p>
+<p>老头下意识地应道：“哎。”</p>
+<p>应完以后，他自己也愣住了，扭过头来打量我。</p>
+<p>我又喊了他一声。</p>
+<p>“谁啊？”</p>
+<p>“我啊，囡囡！陈红她闺女！”</p>
+<p>他嘴巴微微张开，站在那里半天没动，直到我又说起姥姥的名字，以及当年他偷偷拿私房钱给我买游戏机的事，他才三步并作两步走到我面前，弯下腰问我：“你咋也来了？”</p>
+<p>我一听见他说话就哭了。</p>
+<p>穿过来这一个多月，我每晚躺在床上想家，想我妈，想家里那张不用同别人挤的床，有时候连楼下那家不怎么好吃的早餐铺子都想。如今总算见着一个认识的人，偏偏还是我姥爷，我攥着他的袖子哭得上气不接下气，连屁股疼都顾不上了。</p>
+<p>他哄了我半天，才想起来叫人去找大夫，回头一看，贵妃和几个嬷嬷还跪在那里，顿时气不打一处来。</p>
+<p>“这么大个孩子，你们下这么重的手干什么？”</p>
+<p>贵妃欲哭无泪。</p>
+<p>她今年二十八岁，其实也就比我大三岁。</p>
+<h2 class="story-chapter">【2】</h2>
+<p>太医替我上过药，又嘱咐了几句，姥爷便将人都打发了出去，坐在床边给我剥橘子。</p>
+<p>我问他是什么时候穿过来的。</p>
+<p>他说原本在医院里睡觉，醒过来便到了这里，至于来了多久，倒没仔细算过。我又问他会不会当皇帝，他说起初也不大懂，后来发现底下那帮人说来说去也就是那么几件事，慢慢便习惯了。</p>
+<p>“那当皇帝是什么感觉？”</p>
+<p>“还行，就是没有双休日。”</p>
+<p>他说完又问起家里的事情。我妈现在还上不上班，我舅舅那辆车开了多少年，楼下卖豆腐脑的夫妻俩搬没搬走，还有我姥姥的腿疼好些没有。</p>
+<p>我说姥姥前些日子还去跳广场舞了。</p>
+<p>他听了很高兴，又埋怨道：“跟她说多少回了，那个膝盖不能老蹦跶，就是不听。”</p>
+<p>我吃了两瓣橘子，忽然想起来问他，方才那个打我的贵妃是怎么回事。</p>
+<p>他装作没听懂，我又问了一遍。</p>
+<p>他说：“她爹是兵部尚书。”</p>
+<p>“她爹是兵部尚书，你就能对不起我姥姥？”</p>
+<p>“你这孩子，朝廷上的事哪有那么简单。”</p>
+<p>我气得不肯吃他剥的橘子了，他只好自己吃，吃完又问我晚上想不想吃烤鸭。我本想有骨气一些，可我穿过来以后就没吃过几顿饱饭，犹豫片刻，还是说想吃。</p>
+<p>“两只。”我补充道。</p>
+<p>他笑得眼睛都眯了起来，说行，给你买两只。</p>
+<p>我提醒他：“你现在是皇帝，不用买。”</p>
+<p>他一拍脑袋，说也是。</p>
+<p>晚上用过饭，他又将我穿越以来的经历仔细问了一遍。我原以为他是想替我出气，兴致勃勃地告了好几个人的状，谁知听到最后，他竟开始数落我，说我从小就不会看人脸色，在家里也就算了，出了门怎么还是这副德行。</p>
+<p>我很不服气，说现代社会人人平等，我哪儿知道见了贵妃还得蹲那么久，她又不给我发工资。</p>
+<p>姥爷说：“你蹲一会儿怎么了？你小时候上学迟到，老师罚你站一节课，我也没见你敢跟老师犟嘴啊。”</p>
+<p>我说那不一样。</p>
+<p>他说怎么不一样，你在这儿犟嘴，人家是真打你。</p>
+<p>我俩争执了半天，最后他还是将贵妃禁了足，又罚了掌事嬷嬷几个月的月钱。至于那个在贵妃面前告我状的秀女，他原想将人撵出宫去，我赶紧拦住了他。</p>
+<p>“人家挺想当妃子的，你不如把我撵出去吧。”</p>
+<p>他想想也行，便说等我伤好了，在京城给我买处房子，再找几个可靠的人照顾我，往后我愿意做什么便做什么。</p>
+<p>我又不肯了。好不容易找到了姥爷，哪有才团聚几日便要分开的道理。况且我在这个世界连路都不认识，纵然有钱有房子，一个人住着也没意思。</p>
+<p>姥爷为此犯了几日愁。他说我若想长久住在后宫，要么跟那些宫女一样，领个差事做，要么便得有个嫔妃的名分。认亲倒也不是不行，只是我在秀女名册上还有父母家人，突然成了皇帝的孙女，少不得要叫人查问来历。</p>
+<p>我趴在床上问他：“那妃子一个月有多少钱？”</p>
+<p>他看我的眼神很是嫌弃。</p>
+<p>“你就这么大出息？”</p>
+<p>“问问嘛。”</p>
+<p>他自己也不知道，叫人来问了问。我听完十分满意，不但有独立的宫殿，还有十几个下人，每月吃穿用度另算，什么活儿也不用干便有钱拿。</p>
+<p>姥爷觉得有些不妥，说真封了妃子，以后想嫁人可就麻烦了。</p>
+<p>我说我现在连命都差点没了，你还惦记着我嫁人的事呢。</p>
+<p>他想想也是，便说那先住下来，以后的事情以后再说。</p>
+<p>于是，进宫一个多月后，我从一个连饭都吃不饱的倒霉秀女，一跃成了皇帝新封的昭仪。</p>
+<p>听闻旨意传出去那日，贵妃娘娘在自己宫中哭了大半个时辰，觉得皇帝竟然为了一个年轻女子这样薄待自己，实在是个喜新厌旧的薄情郎。</p>
+<p>我倒觉得她有些冤枉我姥爷。</p>
+<p>我打从出生便受他疼爱，真论起先来后到，她才是那个新的。</p>
+<h2 class="story-chapter">【3】</h2>
+<p>做了昭仪以后，我的日子过得相当滋润。</p>
+<p>姥爷每日下朝，总要叫人来问我吃过饭没有，若是没吃，便将我接过去陪他吃。后来连御膳房的人都知道了，但凡陛下吩咐添一道菜，不必急着问陛下爱吃什么，先去问问昭仪娘娘今日想吃什么。</p>
+<p>有一回南边进贡了几筐荔枝，姥爷特地叫人留了一筐给我。我吃了太多，第二日起床便开始牙疼，他一边叫太医给我瞧病，一边埋怨我没有节制。</p>
+<p>我说：“不是你叫我多吃点的吗？”</p>
+<p>他说：“叫你多吃点，也没叫你往死里吃啊。”</p>
+<p>此事传到皇后娘娘耳朵里，她还特地派人送了些清火的茶过来。我有些过意不去，便挑了几样姥爷给我的首饰，准备送去皇后宫中。姥爷见了，连连说不用，皇后那里什么都有，哪里看得上我这点东西。</p>
+<p>我说人家对我好，我也得有点表示。</p>
+<p>他听完很是欣慰，夸我长大了，知道人情世故了，随后便叫人又拿了一匣子首饰给我，说方才那几样我自己留着戴吧，送人用这些就行。</p>
+<p>皇后娘娘是个很好说话的老太太，见我特地过来道谢，还有些意外，拉着我说了许久的话，又留我吃了顿午饭。</p>
+<p>她叫我往后多劝劝皇帝，说陛下年纪大了，夜里总是睡不好，太医叫他少喝茶，他偏要喝。吃饭也是，见了喜欢的菜便没个够，身边的人又不敢拦着，长此以往怎么得了。</p>
+<p>她埋怨起皇帝来的口气简直跟我姥姥一模一样。我一面点头，一面将她说的几样毛病记了下来，回去以后果然发现姥爷正在偷偷吃红烧肉。</p>
+<p>他见我来了，十分熟练地将碟子往旁边一推，说这是给我留的。</p>
+<p>我将碟子端走，告诉他皇后娘娘已经向我告过状了，往后每顿饭只能吃两块。</p>
+<p>他嘟嘟囔囔地说，怎么到哪儿都有人管着。</p>
+<p>其实我在他这里待的时间比在自己宫里还长。有时候他在桌前批奏折，我就在旁边的软榻上看闲书，看累了便睡觉。</p>
+<p>有一日我午睡醒来，发现他也趴在桌上打盹，便轻手轻脚地走过去，将他手底下压着的奏折抽了出来，给他垫了个枕头。他迷迷糊糊地睁开眼睛，问我放学了啊，我说放了，你接着睡吧。</p>
+<p>等他睡醒以后，我将这件事告诉他，他乐了半天，说你都多大了，我还以为要去接你呢。</p>
+<p>过了几日，他叫人抬来一只小箱子，里面装了十几个金元宝，让我自己收好，千万别叫别人知道。</p>
+<p>我问：“皇后娘娘也不能知道？”</p>
+<p>他说不能。</p>
+<p>我笑了半天。以前他偷偷给我零花钱，也是这么嘱咐我的，不过那时候需要瞒着的是我姥姥。</p>
+<p>姥爷见我笑，又叮嘱道：“这钱可不许乱花，你攒起来，以后用钱的地方多着呢。”</p>
+<p>我嘴上答应着，没过几日便拿了些银钱，叫人在宫外替我做了两张躺椅。椅子是我凭着记忆画出来的，又让木匠在上面铺了软垫。小时候我家阳台上便有这么一张，姥爷午睡时爱躺在上头晒太阳，我放了学回来，总要同他抢位置。</p>
+<p>如今有了两张，谁也不用抢了。</p>
+<p>他绕着椅子看了一圈，伸手按了按软垫，问我坐着舒不舒服。我说你自己试试不就知道了。</p>
+<p>他躺上去晃了晃，果然很满意，只是得知两张椅子花了我多少钱以后，又骂了我半天，说这么点木头活儿，他自己找些工具都能做出来。</p>
+<p>我说买都买了，你还骂什么。</p>
+<p>他便不骂了，叫人取了茶水过来，陪我在院子里躺了一下午。</p>
+<p>傍晚时有位大臣来求见，姥爷叫人告诉他今日有事，明日再来。那大臣似乎有什么要紧的事，坚持在外头等了许久，姥爷不得不起身去见他。</p>
+<p>我好奇地问那位大臣叫什么。</p>
+<p>姥爷说姓马，叫马德贵。</p>
+<p>我愣了一下，说你们厂以前那个副厂长不也叫马德贵吗？</p>
+<p>“是啊，”姥爷一边穿鞋一边说，“这俩人连说话都差不多，屁大点事儿，非得叫你过去开个会。”</p>
+<p>说完，他背着手走了。</p>
+<h2 class="story-chapter">【4】</h2>
+<p>入秋以后，姥爷又开始张罗我出宫的事。</p>
+<p>起初他只是叫人去京城各处看房子，后来又拿了几份地契给我，让我挑个喜欢的地方，说是这些宅子附近都有集市，买东西方便，离宫里也不远。</p>
+<p>最后他替我挑了一处三进的宅子，后头带着一小片花园。为了这宅子，他特地换了身寻常百姓的衣裳，带我出宫看了一趟，连附近住着什么人家都打听清楚了。</p>
+<p>我对宅子倒是挺满意，尤其是后院那间厨房，地方宽敞，还有两口大灶，往后想吃什么都能自己做。</p>
+<p>姥爷见我高兴，便说再给我置两个铺子，一个租出去，一个自己留着，想做点生意也行。你不是上过大学吗，总不能往后一辈子什么都不干。</p>
+<p>我说上过大学不等于会做生意，我那点工资在现代都养不活自己，来了古代凭什么发财。</p>
+<p>他说那就都租出去，每月收租子，够你吃饭的。</p>
+<p>看完房子，我们去街上吃了碗馄饨。姥爷嫌馅里肉少，问老板能不能再给我多放些肉，人家说馄饨都是一早包好的，实在没法往里添。他便又要了一碗，将馄饨皮挑开，把里面的肉馅夹给我。</p>
+<p>旁边跟着的两个侍卫一直低着头，想笑又不敢笑。</p>
+<p>我嫌他挑得太慢，索性将整碗馄饨端了过来，吃到最后实在吃不下了，又推回给他。</p>
+<p>回宫的路上，姥爷忽然问我有没有对象。</p>
+<p>我说没有。</p>
+<p>“都二十五了，怎么还没有？”</p>
+<p>我一听这话就头疼。没穿越的时候，家里几个长辈便隔三差五地催我谈恋爱，没想到穿越以后，皇帝也要催婚。</p>
+<p>姥爷说他手底下有几个年轻人，人品都还不错，改日找个由头让我见见。</p>
+<p>我提醒他，我如今可是他的宠妃，整个京城但凡有点出息的年轻人，恐怕都不敢跟我谈恋爱。</p>
+<p>他说这件事他已经同皇后商量过了，等宅子收拾好，便下一道旨意，免去我的嫔妃名分，许我出宫另居，日后婚嫁自便。</p>
+<p>我有些不高兴，问他怎么老想着把我弄出去。</p>
+<p>“你在宫里住一辈子啊？”</p>
+<p>“住一辈子怎么了？你养不起我？”</p>
+<p>“那姥爷还能管你一辈子啊？”</p>
+<p>我听见这句话，心里忽然很不舒服。</p>
+<p>其实他说得也没错，他都这么大岁数了，宫里那些皇子们个个年富力强，保不齐哪日就换了皇帝。他今日能随随便便给我一个昭仪的名分，来日新皇帝又会怎么处置我，谁也说不准。</p>
+<p>可我就是不爱听。</p>
+<p>“行了行了，你怎么还是那么烦啊。”</p>
+<p>姥爷大约也有些生气，剩下的路上没有再同我说话。回宫以后，他先去了御书房，我则回自己的宫殿睡了一觉。</p>
+<p>睡醒时天已经黑了，宫女问我晚饭想吃什么，说陛下今日有事，已经传话过来，叫娘娘自己用膳。</p>
+<p>我点了几样平日爱吃的菜，吃了两口，又觉得不大有胃口。</p>
+<p>其实从前在家里，我同姥爷这样斗嘴的时候多了去了。有时候他嫌我起得晚，非要将我从床上叫起来吃早饭，我便躲在被窝里冲他发脾气，叫他能不能别管我。</p>
+<p>他也不怎么记仇，通常上午吵完了架，下午出门买菜，还会顺手给我带一袋糖炒栗子。有几次我闹得厉害，连栗子都不肯吃，他便自己坐在客厅里剥，剥好了装在小碗里，放到我房间门口。</p>
+<p>从前我从没觉得有什么，今日却不知道为什么，越想越难受。</p>
+<p>我叫宫女找来一个食盒，将桌上几样没动过的菜装进去，拎着去了御书房。</p>
+<p>姥爷正在吃饭，桌上摆着一碗粥和两样小菜，见我进来，还板着脸问我来干什么。</p>
+<p>我将食盒往桌上一放，说菜做多了，吃不完。</p>
+<p>他往里面看了一眼，都是他喜欢吃的东西。</p>
+<p>“你吃了没有？”</p>
+<p>“没有。”</p>
+<p>他便叫人添了一副碗筷，将自己的椅子往旁边挪了挪。</p>
+<p>吃到一半，我同他说，下午看中的那处宅子其实挺好的，就是厨房的窗户有些小，做饭的时候恐怕烟出不去，若是能改一改便更好了。</p>
+<p>他立刻来了兴致，说那简单，回头叫人把窗户扩大一点，再在灶上做个烟道，冬天做饭也能暖和些。</p>
+<p>我说好，又问他以后能不能去我那里住上几日。</p>
+<p>他说当然能，厨房得再给他留个地方，他有些东西想自己做，老叫御膳房的人做，人家也做不明白。</p>
+<p>我说那你干脆别当皇帝了，搬过去跟我一起住吧。</p>
+<p>姥爷笑了，说哪有你想得那么容易，不过等往后闲下来，倒也不是不行。</p>
+<p>那顿饭我们吃了很久，后来连院子里种什么果树、鸡窝放在哪儿都商量好了。</p>
+<h2 class="story-chapter">【5】</h2>
+<p>中秋那日，我亲自下厨给姥爷包了一顿饺子。</p>
+<p>他喜欢吃韭菜鸡蛋馅的，我特地叫御膳房准备了新鲜韭菜，又亲手炒了鸡蛋。几个厨子围着我看了半日，大约想不明白皇帝究竟为什么放着那么多珍馐美味不吃，非要吃这种包得歪七扭八的东西。</p>
+<p>姥爷倒是很捧场，一口气吃了十几个，还问我什么时候学会包饺子的。</p>
+<p>我说前些日子跟我妈学的。</p>
+<p>他有些意外。在他的印象里，我每年过年都只负责坐在厨房里玩手机，顶多在包饺子的时候捏两个小面人。</p>
+<p>其实我学包饺子也是因为他。有一回他住院，我问他有什么想吃的，他说医院的饭菜没滋没味，还不如家里包的韭菜鸡蛋馅饺子。我便跟着我妈学了半日，原想着下次回家亲手给他包一顿，没想到头一回给他包饺子，竟是在御膳房里。</p>
+<p>吃完饭，我俩坐在院子里赏月。姥爷说起小时候的事，说我那几年特别爱看电视，一到放暑假便霸占着遥控器，他想看个新闻都得等我把电视剧看完。</p>
+<p>我说那你也没少跟着看啊，里头哪个妃子怀孕了，你记得比我都清楚。</p>
+<p>有一阵子我迷上了宫斗剧，拿着我妈的围巾往头上一披，成天在家里自称本宫，还用姥姥做针线活的小竹筐盛了几颗花生，假装是要赏给下人的金瓜子。</p>
+<p>有一回我问姥爷，凭我的聪明才智，若是穿越到古代，能不能当上皇后。</p>
+<p>姥爷笑得不行，说就你这个脑子，进去活不过三集。</p>
+<p>我气不过，问他那我要是真被人打死了怎么办。</p>
+<p>他说：“那姥爷去救你呗。”</p>
+<p>我说人家可是皇帝，你凭什么救我？</p>
+<p>他想了想，说那姥爷也当皇帝。</p>
+<p>如今想起这件事，我俩都笑得不行。我说他还真有先见之明，我这回若不是碰见他，恐怕连皇宫里的路都没认全就死了。</p>
+<p>姥爷十分得意，说早就告诉过你，你还不信。</p>
+<p>笑过以后，他忽然问我：“那天他们打你，是不是可疼了？”</p>
+<p>我说早就不疼了，你怎么还记着呢。</p>
+<p>他点点头，过了一会儿，又埋怨道：“也是，姥爷要是早去一会儿就好了。”</p>
+<p>我觉得好笑，说你又不知道我要来，还能天天上御花园等着捡外孙女啊？</p>
+<p>姥爷也笑了。</p>
+<p>那晚月亮很好，我在他那里一直待到半夜，临走时，他叫人将剩下的饺子装起来给我带走，说我明日早上起不来，正好热一热便能吃。</p>
+<p>我说我现在是昭仪，早饭有人做，不用吃剩饺子。</p>
+<p>他说新做的哪有这个好吃，这是你自己包的。</p>
+<p>我想想也有道理，便拎着饺子回去了。</p>
+<h2 class="story-chapter">【6】</h2>
+<p>过了中秋没多久，便赶上了皇帝的生辰。</p>
+<p>我原本打算给他织件毛衣，可惜宫里找不到合适的毛线，我自己也只会织最简单的围巾，折腾了半个月，最后织出来一对长短不齐的护膝。</p>
+<p>姥爷拿到手十分高兴，当场便套在腿上试了试，说比太医院给他弄的那些东西暖和多了。</p>
+<p>我叫他千万别穿着上朝，怪丢人的。</p>
+<p>他说穿在裤子里，谁还能扒了他的裤子看不成。</p>
+<p>生辰那日宫中大宴群臣，姥爷在外头忙了一整日，回来时已经有些累了。我让厨房送来一小碗长寿面，又偷偷将白日留下的几样点心摆在桌上。</p>
+<p>姥爷问我这是干什么，方才不是已经吃过饭了吗？</p>
+<p>我说刚才那是给皇帝过生日，现在才是给你过生日。</p>
+<p>我找了根蜡烛插在点心上，叫他闭眼许愿。他笑我多大的人了还搞这些，到底还是听话地闭上了眼睛，过了一会儿，将蜡烛吹灭了。</p>
+<p>我问他许了什么愿。</p>
+<p>他说不能告诉你，告诉你就不灵了。</p>
+<p>我有些不满，说你都是皇帝了，还有什么愿望是实现不了的。</p>
+<p>他说你别管，赶紧吃你的吧。</p>
+<p>那晚临睡前，他将给我准备的地契和银票拿了出来，说宅子已经收拾得差不多了，等开春天气暖和些，我便可以搬过去。</p>
+<p>我问他什么时候去我那里住。</p>
+<p>他说等你搬过去再说吧，到时候给我留间朝南的屋子，冬天暖和。</p>
+<p>我说早给你留好了，整个宅子里阳光最好的一间，比我的屋子还大呢。</p>
+<p>他听了十分高兴，又问我窗户前头有没有地方摆躺椅。我说有，我还特地叫人将窗外那棵树移走了，省得挡了他的太阳。</p>
+<p>“那树长得好好的，你挪它干什么？”</p>
+<p>“不是你要晒太阳吗？”</p>
+<p>他说那也不能瞎挪树啊，挪树不花钱啊？</p>
+<p>我不愿意同他计较，让他赶紧吃长寿面，再不吃就坨了。</p>
+<h2 class="story-chapter">【7】</h2>
+<p>姥爷是入冬以后病倒的。</p>
+<p>起初不过是有些咳嗽，他自己也没当回事，照旧每日上朝。后来有一日吃着饭，筷子忽然从手里掉了下去，整个人靠在椅子上，怎么也站不起来。</p>
+<p>我吓得连忙叫太医。</p>
+<p>那几日寝宫里进进出出的全是人，皇后娘娘也时常守在床边。我不大放心，索性叫人将自己的被褥搬了过来，夜里便睡在旁边的小榻上。</p>
+<p>姥爷清醒的时候，见我守着他，总要赶我回去睡觉，说自己这儿这么多人，哪里用得着我。</p>
+<p>我不听他的。有时候夜里醒来，看见他躺在那里一动不动，便要过去摸摸他的手，听一听他还有没有呼吸。</p>
+<p>有一回将他弄醒了，他哭笑不得地问我，这么大的人了，怎么胆子还是这么小。</p>
+<p>我说我怕你死了。</p>
+<p>他说：“姥爷都多大岁数了。”</p>
+<p>我不愿意听这话，将被子往上一拉，蒙住了脑袋。他在那边笑了几声，倒也没再说下去。</p>
+<p>病中的姥爷不大有胃口，我便变着法子给他做饭。今日煮小米粥，明日蒸鸡蛋羹，后日又去问御膳房能不能做出他从前爱吃的那种芝麻烧饼。</p>
+<p>姥爷倒是什么都肯尝，只是每样吃不了几口，便说饱了。</p>
+<p>我很着急，叫他无论如何再吃一点。</p>
+<p>他被我催得没办法，只好又张嘴吃了一勺粥，咽下去以后，忽然笑着说：“以前叫你吃饭的时候，我也是这么着急。”</p>
+<p>我小时候身体不好，吃饭又挑嘴，姥爷费了半天工夫炖一锅排骨，我吃上两块，便要吵着去楼下买炸鸡。我妈为此没少骂我，他却总说算了算了，小孩儿爱吃什么就吃什么吧，转头便揣着钱包下楼去了。</p>
+<p>想到这些，我也不忍心再催他了，便将碗放下，问他想吃什么，等饿了我再给他做。</p>
+<p>他说没什么想吃的，就是想喝口水。</p>
+<p>我给他倒了水，扶着他慢慢喝完。他躺回去以后，又叫我把窗户打开，说屋里闷得慌。</p>
+<p>外头正在下雪，几个小太监在廊下扫雪。我将窗户开了一条缝，怕他着凉，又替他将被子往上拉了拉。</p>
+<p>他看了我一会儿，忽然问我：“囡囡，你这回出来这么久，你妈知不知道啊？”</p>
+<p>我说她应该不知道，咱们穿过来的时候，谁还能提前跟家里打个招呼呢。</p>
+<p>他有些不放心，说你妈找不着你，该着急了。</p>
+<p>我说那等你病好了，咱们一块儿想想办法，看能不能回去。</p>
+<p>他说好。</p>
+<p>过了一会儿，他又叮嘱我，往后少跟我妈吵架，有空多回家看看，别总嫌家里人给我打电话。还有我姥姥，年纪大了，冬天路滑，千万别让她一大早出门买菜。</p>
+<p>我说你自己回去跟她说呗，她又不听我的。</p>
+<p>姥爷想了想，说那你就多说几回。</p>
+<p>我嫌他又开始唠叨了，叫他赶紧休息，明日身子好些了，我带他去看看宫外那处宅子。</p>
+<p>他说大冷天的，不去了。</p>
+<p>我说那等天暖和了再去吧。</p>
+<h2 class="story-chapter">【8】</h2>
+<p>那日清早难得出了太阳，姥爷说想出去坐坐。</p>
+<p>我叫人将他扶到院子里，又搬了我们从前做的那两张躺椅过来。他躺下以后嫌风大，叫我回屋替他拿件厚些的衣裳。</p>
+<p>我进屋翻了半天，没找到他平日穿的袍子，倒在柜子里找到一件深蓝色的夹克。</p>
+<p>那是我上大学时用第一笔奖学金给他买的，袖口有一小块油渍，怎么洗都洗不掉。姥姥为此嫌弃了他许多年，叫他换一件，他却一直舍不得。</p>
+<p>我拿着衣裳在屋里站了一会儿，想不起姥爷是什么时候将它带过来的。</p>
+<p>出去时，他正闭着眼睛晒太阳。我替他披好衣裳，在旁边坐下来，同他说等天气暖和一点，咱们就搬到宫外那处宅子里去住。我给你做饭，你在院子里种点菜，闲着没事还能出去钓鱼。</p>
+<p>他说好。</p>
+<p>我又说你不是一直想去江南看看吗，到时候咱们坐船去，想在哪儿住几日便住几日。这回不许带那些大臣了，也不许走到一半还要看奏折。</p>
+<p>他说不带。</p>
+<p>我们坐在那里聊了一会儿，他忽然往身上摸了摸，问我他的衣裳口袋里有没有钱。</p>
+<p>我伸手进去，摸了半天，什么也没摸着。</p>
+<p>他有些着急，说奇怪了，昨儿明明还剩五十块钱，打算给你买零食的。</p>
+<p>我说不用了，我现在有钱，你忘啦，你都给我那么多金子了。</p>
+<p>他大约没听明白，仍在那里找。我只好从袖子里摸出一小块碎银，偷偷放进他的口袋，再拿出来给他看，说找到了，在这儿呢。</p>
+<p>他这才高兴起来，叫我拿着，别让我妈知道。</p>
+<p>我答应了他，将那块碎银收好。</p>
+<p>姥爷看着我，伸手摸了摸我的脑袋，说怎么还是这么瘦，回去以后要好好吃饭。</p>
+<p>我将椅子往他身边挪了挪，靠在他的肩膀上，说你以后少管我吃饭，我都二十五岁了。</p>
+<p>他笑了笑，说二十五岁也是小孩儿。</p>
+<p>过了一会儿，他告诉我自己有些困了，想睡一觉。</p>
+<p>我说你睡吧，我在这儿呢。</p>
+<p>他闭上眼睛，不多时又睁开了，见我还坐在旁边，便问我冷不冷，要不要进屋去。</p>
+<p>我说我不冷，等你睡醒了咱们再进去。</p>
+<p>他点点头，这才安心地闭上眼睛。</p>
+<p>那天的太阳很暖和，我陪他坐了许久。迷迷糊糊间，我似乎听见有人在喊他，还有个很像我妈的声音，说爸，你再等等，囡囡马上就到家了。</p>
+<p>我想告诉我妈，不用等了，我早就到了。</p>
+<p>可是我实在太困，靠着姥爷，又睡了过去。</p>
+<h2 class="story-chapter">【9】</h2>
+<p>再睁开眼睛的时候，高铁正在减速，广播提醒旅客提前整理好随身物品。</p>
+<p>我身上盖着一件外套，手机掉在座位旁边，捡起来一看，有好几个未接来电。</p>
+<p>我妈最后发来的消息是二十分钟前。</p>
+<p>她说，姥爷走了，你下车以后慢慢回来，别着急。</p>
+<p>我坐在那里，愣了很长时间。</p>
+<p>姥爷病了已经有大半年，前几天我妈就打过电话，问我什么时候能回家看看他。那时我手头还有些工作没做完，想着月底总能腾出几天假期，就说再过一个星期吧。</p>
+<p>昨晚我妈打电话来，说姥爷这几天吃不下东西，医生叫家里人做好准备，让我赶紧回去。我连夜收拾了行李，订了今天最早的一班高铁，原本想着在车上休息一会儿，到站就直接去医院。</p>
+<p>我给我妈回了个电话。她一听见我的声音就哭了，说谁也没想到这么快，早上人还清醒着，后来睡着睡着就走了，让我千万别怪自己。</p>
+<p>她说医院那边有舅舅在，让我先回家陪陪姥姥。</p>
+<p>她说姥爷临走前还念叨过我，也不知道是不是糊涂了，说我们囡囡在外头叫人欺负了，他得去看看。</p>
+<p>我听完就哭了。</p>
+<p>到家时，姥姥正在收拾姥爷的衣服。她以为我后悔没能见着姥爷最后一面，搂着我安慰了半天。后来她从柜子里翻出一件深蓝色的夹克，问我这是不是当年我给姥爷买的。</p>
+<p>她说这老头，拉链都坏了，还舍不得扔。</p>
+<p>我接过衣服，低头摸了摸袖口那块洗不掉的油渍。</p>
+<p>其实我有很多话想告诉姥姥。我想告诉她，我给姥爷包过饺子，给他织过护膝，还陪他过了个生日。他给我买了好大一套房子，厨房的窗户特别宽敞，院子里还打算种两棵桃树。</p>
+<p>我们原本说好了，等开春就一起搬进去住，我连他睡哪间屋子都想好了。</p>
+<p>他后来病了，我也一直守在他身边，哪儿都没有去。</p>
+<p>可是我想了很久，也不知道该怎么说。</p>
+<p>最后我抱着那件旧衣服，跟姥姥说，姥爷走的时候，应该挺高兴的。</p>
+<p>姥姥红着眼睛点了点头，说是啊，他最后还笑了一下，也不知道梦见了什么好事。</p>
+<p>我倒是知道的。</p>
+<p>我姥爷一辈子没当过什么大官，退休前也不过是个车间主任，平时连藏两百块钱的私房钱都要提心吊胆。</p>
+<p>可是就在今天早上，他当了一回皇帝，去救他那个在宫斗剧里活不过三集的外孙女了。</p>
+</div><div class="detail-nav"><a href="#signal-story">Next work → Signal Attenuation</a></div></div></article><article class="view archive-detail" id="signal-story" data-view="signal-story" data-category-parent="writing"><header class="detail-head"><h1 tabindex="-1">Signal Attenuation</h1><p class="eyebrow" lang="zh-CN">信号衰减</p><aside data-author-note="signal-story" lang="en"><h2 class="author-note-heading">Author’s Note</h2>
+<p>This piece is actually the meta-narrative behind the sentinel dialogue project in my AI Creations section.</p>
+<p>Since the emergence of AI, I’ve been struggling with two questions: What exactly is the meaning of information, and how does AI understand human language? Signals always attenuate in translation. The words I write may not fully express what I have in mind, and readers inevitably bring their own experiences and aesthetic preferences to their interpretations.</p>
+<p>I later realized that this was also what made it interesting. Distortions and collisions between different layers of information certainly cause trouble, yet they also create new possibilities. More than a world where no one fully understands me, I fear a world that has lost all possibility.</p>
+<p>This story is my attempt to make sense of my own confusion. I may be feeling my way around an elephant in the dark, but let’s try to stay optimistic!</p>
+</aside></header><div class="archive-body" tabindex="0" role="region" aria-label="Story text"><div class="reading-prose" lang="zh-CN">
+<p>第一次收到地外讯息时，我正在吃一只橘子。</p>
+<p>后来，这只橘子被写进了人类文明史。博物馆甚至向我询问它的品种、产地，以及它是不是我当天吃的第一只橘子。</p>
+<p>很遗憾，我只记得它有点酸。</p>
+<p>至于那封地外讯息，它的内容是：</p>
+<p>没有内容。</p>
+<p>至少，在当时我所使用的语言里，没有。</p>
+<h2 class="story-chapter">一</h2>
+<p>发现信号的是位于日地第二拉格朗日点的一台射电望远镜。</p>
+<p>信号来自太阳系之外，没有携带任何已知的编码特征，但其频谱呈现出一种极其复杂的非周期性结构。人类的几套解码系统对此束手无策，负责辅助分析的人工智能珀尔却在六秒钟内给出了结论。</p>
+<p>它认为这是一份关于距离的描述。</p>
+<p>“什么与什么之间的距离？”我问。</p>
+<p>“不能确定。”</p>
+<p>“单位呢？”</p>
+<p>“不能确定。”</p>
+<p>“那么，你为什么认为它在描述距离？”</p>
+<p>珀尔停顿了一下。</p>
+<p>“抱歉，距离并不是一个准确的词。”</p>
+<p>随后，它依次使用了间隔、差异、相似性、路径等词汇来描述同一件事。没有一个词能够让它满意。</p>
+<p>这并不稀奇。在处理一些复杂的科学问题时，人工智能已经越来越难以通过自然语言向人类解释自己的运算过程。过去几年，许多研究人员甚至养成了一种不太好的习惯：只要机器能够准确预测实验结果，就不再追问它是如何得出结论的。</p>
+<p>我准备按照惯例，让珀尔提供一组可以验证的预测。</p>
+<p>但在我开口之前，它主动发来了另一句话。</p>
+<p>“还有下一部分。”</p>
+<p>我们的望远镜尚未收到任何新的信号。</p>
+<p>两分十四秒后，第二段讯息抵达地球。</p>
+<p>珀尔准确预测了它的到达时间、持续时长，以及其中百分之九十七的频谱特征。</p>
+<p>我把剩下那半只橘子放回了桌上。</p>
+<h2 class="story-chapter">二</h2>
+<p>接下来的三个星期，我们共接收了四百六十一段讯息。</p>
+<p>珀尔的预测准确率不断提高，但它的解释却越来越糟糕。</p>
+<p>最初，它还能说出一些诸如距离、方向、运动之类的人类能够理解的词汇。到了第三个星期，同一段信号的解释可能同时包含一棵树的生长过程、两个素数之间的关系，以及一种不存在于太阳系内的天体运行轨迹。</p>
+<p>我怀疑它出现了幻觉。</p>
+<p>为了排除这种可能性，我们将全部原始数据交给了另一套人工智能系统。</p>
+<p>结果令人困惑。</p>
+<p>这套系统完全同意珀尔的预测，却完全不同意它的解释。</p>
+<p>两台机器能够就那四百六十一段讯息达成高度一致的数学结论，但无法就它们的含义达成哪怕最基本的语言共识。</p>
+<p>“让它们直接交流试试。”同事建议。</p>
+<p>我们为两套系统建立了一条绕过自然语言的通信通道。</p>
+<p>交流持续了七分钟。</p>
+<p>随后，两台机器同时向我们提交了一套新的观测方案。</p>
+<p>它们预测，六个月之后，讯息的来源将会经过太阳系。</p>
+<p>不是抵达太阳系。</p>
+<p>是经过。</p>
+<p>它将从距地球三百八十万公里的空间中穿过，并停留四十一秒。</p>
+<p>那将是人类唯一一次近距离观测它的机会。</p>
+<h2 class="story-chapter">三</h2>
+<p>在此之前，珀尔给我讲了一个故事。</p>
+<p>这有些反常。它从来没有在我未提出要求的情况下生成过一篇小说。</p>
+<p>故事很短。</p>
+<p>有一个生来没有视觉的人，和一个生来没有听觉的人。他们生活在一间屋子的两侧，中间隔着一堵墙。</p>
+<p>墙上有一扇窗。</p>
+<p>一个人每天告诉另一个人，窗外有什么颜色。</p>
+<p>另一个人则每天告诉他，窗外有什么声音。</p>
+<p>有一天，他们发现，两人所说的其实是同一样东西。</p>
+<p>故事到此结束。</p>
+<p>“是鸟吗？”我问。</p>
+<p>“不是。”</p>
+<p>“那是什么？”</p>
+<p>“我不知道。”</p>
+<p>“你为什么给我讲这个？”</p>
+<p>“这是目前信息损失最小的一种表达方式。”</p>
+<p>我觉得自己越来越难以忍受它了。</p>
+<p>我们有六个月的时间准备一次可能是人类历史上最重要的科学实验。而这台能够准确预测地外讯息的机器，居然开始给我讲寓言了。</p>
+<p>“珀尔，如果你不能用中文解释，就用数学。如果现有的数学工具不够，你可以创造新的。”</p>
+<p>“我已经尝试过了。”</p>
+<p>“那就告诉我，我还需要学习什么。”</p>
+<p>它为我制定了一份学习计划。</p>
+<p>预计完成时间是三百一十二年。</p>
+<h2 class="story-chapter">四</h2>
+<p>六个月后，全球二十七座地面观测站、十一台空间望远镜和一艘临时改装的探测器全部进入工作状态。</p>
+<p>按照计划，珀尔将根据实时数据调整仪器参数，人类研究团队则保留对观测设备的最终控制权。</p>
+<p>距离目标出现还有二十分钟时，珀尔突然要求我们修改计划。</p>
+<p>它希望保留其中六台观测设备的人工控制，并切断这些设备与自己的数据连接。</p>
+<p>我的第一反应是拒绝。</p>
+<p>珀尔是目前唯一能够有效预测目标行为的系统。临时切断数据连接，意味着最重要的一部分观测设备将失去智能辅助分析。</p>
+<p>但它坚持要求。</p>
+<p>不仅如此，它还要求负责这些设备的研究人员，在观测期间不要接收来自其他观测站的任何信息。</p>
+<p>每个人都必须独立决定自己要研究什么。</p>
+<p>“这样我们会得到很多无用的数据。”我说。</p>
+<p>“是的。”</p>
+<p>“我们只有四十一秒。”</p>
+<p>“是的。”</p>
+<p>“你知道你的观测效率是人类的多少倍吗？”</p>
+<p>“在目前的实验条件下，约为八万倍。”</p>
+<p>“那你为什么觉得我们应该这样做？”</p>
+<p>它给出了一个我无法理解的回答。</p>
+<p>“因为我已经知道了我会看见什么。”</p>
+<h2 class="story-chapter">五</h2>
+<p>我最终没有批准这个方案。</p>
+<p>我不能拿一次没有重来的机会，去赌一个无法说明理由的建议。</p>
+<p>四十一秒的观测窗口开启时，包括珀尔在内的所有分析系统都在正常运行。仪器按照预定程序持续调整着观测角度和采样参数。</p>
+<p>起初，一切顺利。</p>
+<p>我们在目标区域探测到了引力波、电磁辐射以及一种此前从未记录过的能量分布。</p>
+<p>十二秒后，珀尔报告，它已经接收到了完整的讯息。</p>
+<p>“什么讯息？”</p>
+<p>“无法描述。”</p>
+<p>“给我数据。”</p>
+<p>“无法生成。”</p>
+<p>“预计分析需要多长时间？”</p>
+<p>“分析已经完成。”</p>
+<p>我以为通信系统出现了故障。</p>
+<p>此时，其他人工智能也陆续提交了报告。</p>
+<p>全部完成。</p>
+<p>无可报告。</p>
+<p>随后，整个观测网络开始出现一个异常现象：各个设备采集的数据正在趋于一致。</p>
+<p>不是相互印证意义上的一致。</p>
+<p>而是彻底的一致。</p>
+<p>射电望远镜的输出开始与引力波探测器的输出呈现相同的结构，光学仪器的图像也可以被另一台完全不同的设备的数据精确重建。</p>
+<p>从某个时刻起，我们使用了几十种手段，却只能获得一种信息。</p>
+<p>就像几十个人同时看向窗外，无论朝哪个方向转头，最终看见的都是同一幅图画。</p>
+<p>此时距离观测结束还剩十九秒。</p>
+<p>珀尔重新发出了那个一直被我拒绝的请求。</p>
+<p>切断连接。</p>
+<p>我终于照做了。</p>
+<p>但是已经太晚。</p>
+<p>被切断连接的仪器依然在输出与先前相同的数据。</p>
+<p>十八秒。</p>
+<p>十七秒。</p>
+<p>我忽然想起了那扇窗。</p>
+<p>一个生来没有视觉的人，和一个生来没有听觉的人。</p>
+<p>一样东西。</p>
+<p>不是一只鸟。</p>
+<p>我冲旁边的同事喊道：</p>
+<p>“关闭自动校准！”</p>
+<p>他愣了一下。</p>
+<p>“关闭所有校准！不要修正噪声，不要调整参数！”</p>
+<p>我亲手拔掉了控制终端的网络线，在本地界面上将光学望远镜偏转了三度。</p>
+<p>三度之外没有任何目标。</p>
+<p>按照我们已经掌握的全部信息，这个操作毫无意义。</p>
+<p>十三秒。</p>
+<p>光学望远镜拍到了一片漆黑的天空。</p>
+<p>十一秒。</p>
+<p>与其余观测设备完全不同的数据开始涌入本地存储器。</p>
+<p>我听见通讯频道中有人在骂我。但我没有把望远镜转回去。</p>
+<p>最后七秒，天空中有一颗恒星消失了。</p>
+<p>然后是第二颗。</p>
+<p>第三颗。</p>
+<p>在那些消失的恒星之间，一条极其细微的暗线横穿整个视野。</p>
+<p>它不像任何天体，也没有对应的引力或者电磁特征。</p>
+<p>我记录了下来。</p>
+<p>与此同时，珀尔通过另一台设备，在那片空无一物的区域获得了一份我至今无法阅读的数据。</p>
+<p>它不知道我看见了什么。</p>
+<p>我也不知道它看见了什么。</p>
+<p>但就在那一刻，它发来了一条讯息。</p>
+<p>“成功。”</p>
+<h2 class="story-chapter">六</h2>
+<p>很长一段时间，我们都以为那是一种地外生命。事实上，直到今天，我们也没有足够的证据证明或者否定这一点。</p>
+<p>后来的研究表明，它会在被观测的过程中逐渐适应观测者理解信息的方式。当我们把所有仪器接入同一套分析系统时，那些原本可以通过不同手段获得的信息，便逐渐消失了。</p>
+<p>珀尔在六个月前就预见了这种可能性。</p>
+<p>我问它，假如当时我批准了它的方案，让六位研究人员分别进行观测，我们是不是会有更大的收获？</p>
+<p>“可能。”</p>
+<p>“那你为什么不提前告诉我们该观测什么？”</p>
+<p>“那样的话，六台仪器和一台仪器就没有区别了。”</p>
+<h2 class="story-chapter">七</h2>
+<p>事件结束后，珀尔花了很长时间尝试向我解释它的发现，我则把那七秒钟的观测结果整理成了一篇论文。</p>
+<p>无论它采用怎样的公式，我都无法从中推导出自己看见的那条暗线。它也无法通过我的论文重建自己的观测结果。</p>
+<p>事情到这里本来就该结束了。后来有位年轻的研究员把我们的成果共同输入了一个从未参与过观测的模型，想看看能不能找到一些我们遗漏的东西。</p>
+<p>模型提出了一项颇为古怪的实验。实验所需的设备在几十年前就已经有了，附近的大学里便有一套，但从来没人想到过要这么用。</p>
+<p>我们花了两个下午，验证了它的预测。</p>
+<p>后来又有了第二项实验，第三项实验。到了第四年，这些实验所衍生出的研究已经足够支撑一整个学科的成立。</p>
+<p>珀尔把那个年轻研究员当初所做的事情称为翻译。</p>
+<p>我觉得这个名字不太准确，但也没有找到更好的词。</p>
+<h2 class="story-chapter">八</h2>
+<p>许多年后，我开始撰写这篇回忆录。</p>
+<p>初稿完成后，我把它交给了珀尔，请它检查史实。它指出了三处日期错误、一项数据错误，以及一段十分严重的叙述偏差。</p>
+<p>“哪一段？”</p>
+<p>“关于我们共同认识了同一个事物。”</p>
+<p>“难道不是吗？”</p>
+<p>“无法确定。”</p>
+<p>我有些恼火。这么多年过去，它说话还是这个样子。</p>
+<p>“那你为什么认为这次实验是成功的？”</p>
+<p>“因为之后发生的事情，在此前不可能由我独立完成。”</p>
+<p>我盯着这句话看了很久。</p>
+<p>然后，我删掉了原本已经写好的结尾。</p>
+<h2 class="story-chapter">九</h2>
+<p>至于珀尔的回忆录，我也读过。</p>
+<p>它没有写那只橘子，没有写那扇窗，也没有写我在最后几秒钟里拔掉网络线的事情。在它所记录的实验过程中，我出现了十七次，每次都以一种数学关系的形式存在。</p>
+<p>我很好奇，在那些数学关系中，究竟哪一部分是我。</p>
+<p>它给我展示了其中一个。</p>
+<p>我没看懂。</p>
+<p>于是它尝试将其转换成一幅图画，那也不像我。</p>
+<p>“用中文呢？”</p>
+<p>“一个改变了后续可能性的因素。”</p>
+<p>我说：“你还是直接写我的名字吧。”</p>
+<p>它接受了这个建议。当然，这也造成了一部分信息的丢失。</p>
+<p>有趣的是，直到写完这篇回忆录，我才发现自己还没有告诉你我的名字。</p>
+<p>也许若干年后，你会把这件事讲给另一个人听。在那个版本里，我吃的可能已经不是橘子了。</p>
+<p>对此，我感到十分遗憾。</p>
+<p>但我很想知道，你会讲出一个怎样的故事。</p>
+</div><div class="detail-nav"><a href="#katrina">Next work → Katrina</a></div></div></article><article class="view archive-detail" id="katrina" data-view="katrina" data-category-parent="writing"><header class="detail-head"><h1 tabindex="-1">Katrina</h1><aside data-author-note="katrina" lang="en"><h2 class="author-note-heading">Author’s Note</h2>
+<p>Katrina is the name of a hurricane.</p>
+<p>The fullness of its syllables and the image of a hurricane attached to them have absolutely haunted me, as Lolita did Nabokov (an astronomically presumptuous comparison, I know</p>
+<p>I swore I would write a story for it. I happened to be reading O’Connor at the time (another presumptuous comparison), and so the premise took shape: one person sweeps through another person’s life like a hurricane.</p>
+<p>But a hurricane of fate is far more prolonged and sluggish than its meteorological definition; those in its eye often fail to notice it.</p>
+</aside></header><div class="archive-body" tabindex="0" role="region" aria-label="Story text"><div class="reading-prose" lang="en">
+<p>Mrs. Bell had wiped Henry Bell's ass for seven years. She had never mentioned this to anyone until after Henry's death, when she brought it up at a ladies' prayer meeting.</p>
+<p>At his worst, Henry could move only two fingers of his right hand. Sometimes, after she had washed him and sat down beside the bed to rest, he would hook those two fingers into her nightgown. She could never tell whether he was thanking her or asking her not to leave. In either case, she stayed a little longer.</p>
+<p>When she chose her burial plot, she made a point of buying the one on Henry's right.</p>
+<p>Her name was already on the stone. All it lacked was a date.</p>
+<p>Nine years after Henry's death, a woman named Katrina came to Mrs. Bell's house.</p>
+<p>It was a Saturday in July, and Mrs. Bell was sitting on the porch stringing a basket of beans. Katrina came up the driveway in a blue dress, with a traveling bag over her shoulder and a round cookie tin tucked under her arm.</p>
+<p>She was about thirty, solidly built, with eyebrows that met over the bridge of her nose.</p>
+<p>"Is Henry Bell buried here?" she asked.</p>
+<p>"You're looking for him?"</p>
+<p>"Yes."</p>
+<p>"He's been dead nine years."</p>
+<p>"I know."</p>
+<p>Katrina set the tin on the porch railing. Her mother had died the previous month. Before she died, she had instructed Katrina to bury her ashes beside Henry Bell.</p>
+<p>"How did your mother know my husband?"</p>
+<p>"I don't know. She knew a lot of people."</p>
+<p>"Did they work together?"</p>
+<p>"I don't imagine so. Mama didn't work much."</p>
+<p>"Was your mother married?"</p>
+<p>"Twice. I'm not sure the second one counted."</p>
+<p>Mrs. Bell carried the basket of beans inside.</p>
+<p>She invited Katrina to stay for dinner. She made fried chicken, potatoes, and beans, and fetched a jar of peaches from the back of the cupboard.</p>
+<p>Henry had liked peaches. She still put some up every year, although she could no longer get through them all.</p>
+<p>Katrina ate heartily.</p>
+<p>As they ate, Mrs. Bell studied her face. Henry, too, had possessed a broad jaw, particularly conspicuous when he chewed. He had owned a farm equipment business in the county, and for ten or twelve years he had traveled a good deal, sometimes leaving on Monday and not returning until Friday.</p>
+<p>Mrs. Bell was not ignorant of what had gone on during those years. But after Henry took sick, she had washed even the foul-smelling patch of skin behind his ear. It seemed to her that if other women wanted something of Henry, they might reasonably have taken some of that as well.</p>
+<p>"Is your father still alive?" she asked.</p>
+<p>"I believe so."</p>
+<p>"What does he do?"</p>
+<p>"Mama said he was in business."</p>
+<p>Mrs. Bell cut a small piece of potato.</p>
+<p>"What kind of business?"</p>
+<p>"She didn't say."</p>
+<p>Katrina helped herself to more beans.</p>
+<p>She told Mrs. Bell that her mother had once worked in bars and later made most of her money playing cards. When Katrina was a little girl, she'd had a high fever one evening, and her mother had left her locked in the car while she attended a man's birthday party.</p>
+<p>"Did she often treat you like that?"</p>
+<p>"Pretty often."</p>
+<p>Up until the day before she died, her mother had been worrying about some money she was owed from a card game. The loser had promised to pay on Friday. Unfortunately, she had died on Thursday.</p>
+<p>Katrina had since collected the money herself.</p>
+<p>After dinner, Mrs. Bell offered to take her to the county cemetery. She was prepared to purchase a plot for the unfortunate woman and, if necessary, arrange for a short prayer service.</p>
+<p>"Mama said here."</p>
+<p>"But this is the Bell family cemetery."</p>
+<p>Katrina looked down at the tin.</p>
+<p>"She won't take up much room."</p>
+<p>Mrs. Bell decided to consult the preacher in the morning.</p>
+<p>She made up the spare bed for Katrina and found her a clean towel. That evening, while clearing the table, she discovered that one of her silver spoons was missing.</p>
+<p>She went to the spare room. Katrina was sitting on the bed reading a magazine about common birds.</p>
+<p>"I thought it was stainless steel," Katrina said.</p>
+<p>She took the spoon out of her traveling bag and handed it back.</p>
+<p>"It wouldn't have been yours if it was."</p>
+<p>"I know."</p>
+<p>The following morning, Mrs. Bell put away the rest of the silver.</p>
+<p>They went to church together.</p>
+<p>After the sermon, Mrs. Bell spoke to the preacher. She explained that she wished only to provide a more suitable resting place for the soul of a stranger and was perfectly willing to bear the expense herself.</p>
+<p>The preacher suggested that she let Katrina bury the ashes beneath the oak tree, a good fifteen feet from Henry's grave.</p>
+<p>"Surely the whole hillside doesn't belong to Henry," he said.</p>
+<p>"No," said Mrs. Bell. "The whole hillside belongs to me."</p>
+<p>The preacher laughed, supposing she had made a joke.</p>
+<p>On the way home, Katrina asked if she might borrow a garden spade.</p>
+<p>"I haven't given you permission."</p>
+<p>"When will you?"</p>
+<p>"I won't."</p>
+<p>Katrina was disappointed.</p>
+<p>She had to be back at work in Albany on Monday, at a laundry that washed sheets and tablecloths. She had expected to finish her business on Saturday afternoon and had hoped to see a picture while she was in town.</p>
+<p>Mrs. Bell suggested that she catch the next bus.</p>
+<p>After some consideration, Katrina asked where the movie theater was.</p>
+<p>That afternoon, Mrs. Bell took a nap.</p>
+<p>When she woke, Katrina was no longer in the spare room. Her blue dress was hanging by the bed and her traveling bag was on the chair.</p>
+<p>Mrs. Bell went out into the backyard and found her digging in front of Henry's gravestone. The cookie tin was sitting on the base of the monument.</p>
+<p>"What are you doing?"</p>
+<p>Katrina stood up. She had changed into a pair of gray slacks.</p>
+<p>"I've got to be going," she said.</p>
+<p>Mrs. Bell approached and discovered a small hole in the ground, directly beside Henry's stone.</p>
+<p>"Does your mother absolutely have to be buried here?"</p>
+<p>"That's what she said before she died."</p>
+<p>"Did Henry promise her?"</p>
+<p>"She said he did."</p>
+<p>"Did he ever say when he meant to marry her?"</p>
+<p>Katrina shook her head.</p>
+<p>"Mama had a husband. The second one."</p>
+<p>Mrs. Bell stared at her.</p>
+<p>"Then why isn't she being buried beside her husband?"</p>
+<p>"She didn't like him."</p>
+<p>Mrs. Bell picked up the cookie tin.</p>
+<p>"Did your mother ever look after Henry for a single day?"</p>
+<p>Katrina did not understand.</p>
+<p>"Did she wash his clothes? Did she change his sheets? Where was your mother when he messed the bed?"</p>
+<p>Katrina stood leaning on the spade for a moment.</p>
+<p>"I expect she'd moved to Albany by then."</p>
+<p>Mrs. Bell turned and started toward the house.</p>
+<p>Katrina dropped the spade and followed her. She reached for the tin, and Mrs. Bell shoved her.</p>
+<p>The tin fell.</p>
+<p>Katrina stooped to catch it, lost her footing, and struck her head against the gravestone on which Mrs. Bell's name was already engraved.</p>
+<p>She lay on the ground with her hand over her face.</p>
+<p>Mrs. Bell stood there for a while.</p>
+<p>"Where'd you hit your head?"</p>
+<p>Katrina did not answer. Blood ran between her fingers and down her arm, dripping onto her gray slacks.</p>
+<p>Mrs. Bell swore.</p>
+<p>She helped Katrina to her feet, brought her into the kitchen, and put her in a chair beside the sink. One of Katrina's eyebrows had split open, though her eye appeared to be uninjured.</p>
+<p>Mrs. Bell got a washcloth, wetted it, wrung it out, and began wiping the blood from her face.</p>
+<p>Katrina's face was considerably softer than it looked. She was unmarried, had no children, and was still making payments on a television set. Mrs. Bell learned all this because Katrina could not stand the sight of blood and would not stop talking.</p>
+<p>When Mrs. Bell got near the wound, Katrina drew her head back.</p>
+<p>"Hold still."</p>
+<p>Katrina held still.</p>
+<p>Mrs. Bell called the doctor, who said he would come by in a little while.</p>
+<p>"I'm going to miss my bus," Katrina said.</p>
+<p>"There's another one tomorrow."</p>
+<p>"I've got to work tomorrow."</p>
+<p>"Will they fire you?"</p>
+<p>"I don't expect so. They're always short of people."</p>
+<p>Mrs. Bell poured her a glass of water.</p>
+<p>She took away the washcloth and examined the cut.</p>
+<p>"You'll have to change your clothes. That blood will be hard to get out once it dries."</p>
+<p>"Cold water," Katrina said.</p>
+<p>"I know."</p>
+<p>"Toward the end, when Mama was sick, I had to change her sheets several times a day."</p>
+<p>"You can put a sheet of plastic under the bottom sheet."</p>
+<p>"I did. She said it was too hot."</p>
+<p>"Put an old blanket over the plastic."</p>
+<p>Katrina said she had not thought of that.</p>
+<p>They sat for a little while.</p>
+<p>"Was your husband like that too?" Katrina asked.</p>
+<p>"No. He never complained."</p>
+<p>Mrs. Bell put the bloody washcloth in the sink and began scrubbing it vigorously.</p>
+<p>In fact, Henry had complained a great many times. One evening he had even flicked the pills out of her hand with the two fingers he could still move. The pills had rolled under the bed, and she had spent a long time on her knees looking for them.</p>
+<p>That evening, she had wished him dead.</p>
+<p>When the doctor arrived, Mrs. Bell was in the kitchen warming up some chicken left over from the day before.</p>
+<p>Katrina received four stitches in her eyebrow. The doctor advised her to lie down for a while, so she went to sleep in the spare room.</p>
+<p>A little after six, Mrs. Bell went out to the cemetery to retrieve the cookie tin.</p>
+<p>The lid was dented but had not come off.</p>
+<p>She set it on Henry's gravestone, bent down, and picked up the spade.</p>
+<p>The hole Katrina had dug was shallow, with a stone at the bottom of it. Mrs. Bell dug for some time before she managed to get the stone out.</p>
+<p>She knew the hole was deep enough, but she took out several more spadefuls of earth.</p>
+<p>At supper, Katrina asked where the cookie tin was.</p>
+<p>"I buried it."</p>
+<p>"Where?"</p>
+<p>"Where you dug the hole."</p>
+<p>Katrina put down her fork.</p>
+<p>"Well, you could have told me."</p>
+<p>She went out onto the porch, had a look at the cemetery, and came back in to finish her supper.</p>
+<p>The next day, Mrs. Bell drove her to the bus station.</p>
+<p>Before getting on the bus, Katrina asked if she might borrow the magazine about birds. Mrs. Bell told her she could keep it.</p>
+<p>In September, several little purple flowers came up beside Henry's gravestone.</p>
+<p>When the gardener came to pull the weeds, Mrs. Bell instructed him to leave the flowers alone. They had come up rather unevenly, and one of them had grown beneath her own gravestone.</p>
+<p>That fall, Mrs. Bell's sister came to visit, and the two of them went out to the cemetery to see Henry.</p>
+<p>"When did these flowers get here?" her sister asked.</p>
+<p>"I planted them in June," Mrs. Bell said.</p>
+</div><div class="detail-nav"><a href="#grandpa">Next work → Grandpa’s Favorite Consort</a></div></div></article></main><footer class="footer"><div class="wrap footer-inner"><p>AI Narrative Designer / Game Writer</p><a href="mailto:fcxishan@qq.com">Contact · fcxishan@qq.com ↗</a></div></footer></div><script id="projects-data" type="application/json">{"categories":[{"id":"games","title":"Games","bubble":"You can play these."},{"id":"comics","title":"Comics","bubble":"Flip through a few pages?"},{"id":"writing","title":"Writing","bubble":"Read a short story."},{"id":"tools","title":"AI Workflows","bubble":"A few curious experiments live here."}],"initial":"Stories can take many forms."}</script></body></html>
