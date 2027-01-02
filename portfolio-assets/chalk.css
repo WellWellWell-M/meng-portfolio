@@ -812,7 +812,11 @@ html[lang="en"] :is(#grandpa,#signal-story,#katrina).archive-detail[data-categor
  font-family:Georgia,serif;font-size:clamp(.82rem,.78rem + .15vw,.94rem);line-height:1.85;
  color:#393939;margin-block-start:1.35rem;min-inline-size:0;
 }
-:is(#grandpa,#signal-story,#katrina) [data-author-note][lang="zh-CN"]{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif}
+/* AR PL UKai CN: CN face extracted and subset on 2027-01-02 with fontTools, outline unchanged; Arphic license in author-note-kai-ARPHICPL.txt. Punctuation from LXGW WenKai (OFL). */
+@font-face{font-family:"Meng Notes Kai";src:url("author-note-traditional-kai.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Meng Notes Kai";src:url("author-note-punctuation.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+3001-3002,U+FF01,U+FF0C,U+FF1A-FF1B,U+FF1F}
+:is(#grandpa,#signal-story,#katrina) [data-author-note][lang="zh-CN"]{font-family:"Kaiti SC","STKaiti","KaiTi","Meng Notes Kai","Songti SC",serif}
+@media(pointer:coarse),(max-width:46rem){:is(#grandpa,#signal-story,#katrina) [data-author-note][lang="zh-CN"]{font-family:"Meng Notes Kai","Kaiti SC","STKaiti","KaiTi","Songti SC",serif}}
 :is(#grandpa,#signal-story,#katrina) [data-author-note] .author-note-heading{
  font:600 .8rem/1.4 var(--sans);letter-spacing:.09em;color:#171717;margin-block:0 .85rem;
 }
@@ -1102,13 +1106,16 @@ html[lang="en"] #games .game-carousel .category-card .category-card-copy p{
 
 #games .game-carousel .category-card .category-card-copy p,html[lang="en"] #games .game-carousel .category-card .category-card-copy p{line-height:1.55}
 
-/* Match the game-card text/action arrangement on the two playable AI works. */
-#tools .category-card.multi-action .category-card-copy{
- display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;align-content:center;justify-content:stretch;align-items:start;column-gap:.8rem;row-gap:.6rem
+/* Align all three AI cards; playable works additionally have a separate action column. */
+#tools .category-card .category-card-copy{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(2.65rem,auto);align-content:center;justify-content:stretch;align-items:start;column-gap:.8rem;row-gap:.6rem
 }
-#tools .category-card.multi-action .category-card-copy>:is(.eyebrow,h2,p){grid-column:1;min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
-#tools .category-card.multi-action .category-card-copy>.eyebrow{grid-row:1}
-#tools .category-card.multi-action .category-card-copy>h2{grid-row:2}
-#tools .category-card.multi-action .category-card-copy>p{grid-row:3;line-height:1.55}
+#tools .category-card.multi-action .category-card-copy{grid-template-columns:minmax(0,1fr) auto}
+#tools .category-card .category-card-copy>:is(.eyebrow,h2,p){grid-column:1;min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+#tools .category-card .category-card-copy>.eyebrow{grid-row:1}
+#tools .category-card .category-card-copy>h2{grid-row:2}
+#tools .category-card .category-card-copy>p{grid-row:3;line-height:1.55}
 #tools .category-card.multi-action .category-card-copy>.direct-play{grid-column:2;grid-row:1 / 4;justify-self:end;align-self:center;margin-block:0;min-block-size:2.3rem;font-size:.8rem}
-@media(max-width:38rem){#tools .category-card.multi-action .category-card-copy{row-gap:.48rem}#tools .category-card.multi-action .category-card-copy>.direct-play{min-block-size:1.8rem;font-size:.75rem}}
+@media(max-width:38rem){#tools .category-card .category-card-copy{grid-template-rows:auto auto auto;row-gap:.48rem}#tools .category-card.multi-action .category-card-copy>.direct-play{min-block-size:1.8rem;font-size:.75rem}}
+
+@media(min-width:38.01rem){html[lang="en"] #tools .category-card .category-card-copy{grid-template-rows:auto auto minmax(3.95rem,auto)}}
