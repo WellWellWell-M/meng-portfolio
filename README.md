@@ -15,3 +15,7 @@ Promotional art: official TapTap game listings (Fuyao https://www.taptap.cn/app/
 ## Website analytics
 
 Cloudflare Web Analytics (free, no cookies) is enabled only on the published bilingual portfolio, not localhost or other project sites. The loader is `portfolio-assets/analytics.js`; it respects Global Privacy Control and Do Not Track. The root language redirect is not instrumented, preventing a duplicate initial visit. Review aggregate analytics in the Cloudflare dashboard. The beacon token is a public website identifier, not an API key.
+
+## Rights and attribution
+
+The MIT license in this repository applies to the website software. Original literary works, scripts, game narratives, artwork, audiovisual assets, and other creative content are not offered under an open-source license; rights are reserved by their respective rights holders. Third-party materials remain subject to their original licenses. This notice does not retroactively alter permissions already granted.
