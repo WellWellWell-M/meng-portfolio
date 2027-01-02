@@ -277,6 +277,157 @@
     const box=b.closest('.media-launch'),f=document.createElement('iframe');f.src=b.dataset.media;f.title=b.dataset.title;f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.loading='lazy';box.prepend(f);b.hidden=true;
   }));
   route(false);
+  // One project directory and a three-card perspective stage on wide screens.
+  // Narrow screens retain native touch scrolling and the same source-order cards.
+  const gameBrowser=document.querySelector('[data-game-browser]');
+  if(gameBrowser){
+    const track=gameBrowser.querySelector('[data-game-carousel]');
+    const list=gameBrowser.querySelector('[data-game-list]');
+    const prev=gameBrowser.querySelector('[data-game-prev]');
+    const next=gameBrowser.querySelector('[data-game-next]');
+    const position=gameBrowser.querySelector('[data-game-position]');
+    const auto=gameBrowser.querySelector('[data-game-play]');
+    const gameView=gameBrowser.closest('[data-view]');
+    const zh=document.documentElement.lang.startsWith('zh');
+    const large=matchMedia('(min-width:60rem) and (min-height:441px)');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    const cards=[...track.children].filter(el=>el.classList.contains('category-card'));
+    let current=0, timer=0, pending=null, autoTimer=0, playing=!reduce.matches, hovering=false, interacting=false;
+    const cycleDuration=3000;let remaining=cycleDuration,startedAt=null,progressAnimation=null;
+    const slides=[], buttons=[], progressFills=[];
+    cards.forEach((card,i)=>{
+      const title=card.querySelector('h2').textContent.trim();
+      const slide=document.createElement('div');
+      slide.className='game-slide';slide.setAttribute('role','group');slide.setAttribute('aria-roledescription',zh?'作品':'slide');
+      slide.setAttribute('aria-label',title+' · '+(i+1)+' / '+cards.length);
+      card.before(slide);slide.append(card);
+      slides.push(slide);
+      const button=document.createElement('button');
+      button.type='button';const label=document.createElement('span');label.textContent=title;const line=document.createElement('i');line.className='game-directory-progress';line.setAttribute('aria-hidden','true');label.append(line);progressFills.push(line);button.append(label);button.addEventListener('click',()=>select(i,true));
+      list.append(button);buttons.push(button);
+      card.querySelector('.card-link')?.addEventListener('click',event=>{
+        if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&event.button===0&&large.matches&&current!==i) update(i);
+      });
+    });
+    function measure(){
+      if(!track.clientWidth||!large.matches)return;
+      const h=Math.max(0,...slides.map(slide=>slide.offsetHeight));
+      if(h)track.style.setProperty('--carousel-height',(h+16)+'px');
+    }
+    function offset(i){
+      return slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft-track.clientLeft;
+    }
+    // A circular directory: the current title stays at the visual center.
+    // Animate actual position changes; wrapped titles exit and enter at opposite ends.
+    const directoryAnimations=[];
+    function stopDirectoryMotion(){directoryAnimations.splice(0).forEach(animation=>animation.cancel());}
+    function directorySnapshot(){return buttons.map(button=>({top:button.getBoundingClientRect().top,font:parseFloat(getComputedStyle(button).fontSize),order:Number(button.style.order||0)}));}
+    function layoutDirectory(old,previous){
+      const count=buttons.length, middle=Math.floor(count/2);
+      buttons.forEach((button,n)=>{button.style.order=large.matches?String((n-current+middle+count)%count):'';});
+      if(!previous||reduce.matches||!large.matches)return;
+      let shift=(current-old+count)%count;if(shift>count/2)shift-=count;
+      const after=directorySnapshot();
+      buttons.forEach((button,n)=>{
+        const first=previous[n],last=after[n],dy=first.top-last.top;
+        const wrapped=shift>0?last.order>first.order:last.order<first.order;
+        const timing={duration:520,easing:'cubic-bezier(.22,.75,.25,1)'};
+        if(wrapped){
+          const direction=Math.sign(shift),travel=button.getBoundingClientRect().height+10;
+          directoryAnimations.push(button.animate([
+            {transform:`translateY(${dy}px)`,opacity:1,offset:0},
+            {transform:`translateY(${dy-direction*travel}px)`,opacity:0,offset:.35},
+            {transform:`translateY(${direction*travel}px)`,opacity:0,offset:.36},
+            {transform:'translateY(0)',opacity:1,offset:1}
+          ],timing));
+        }else if(Math.abs(dy)>.1){directoryAnimations.push(button.animate([{transform:`translateY(${dy}px)`},{transform:'translateY(0)'}],timing));}
+        const label=button.querySelector('span');
+        if(first.font&&last.font&&first.font!==last.font){directoryAnimations.push(label.animate([{transform:`scale(${first.font/last.font})`},{transform:'scale(1)'}],timing));}
+      });
+    }
+    function update(i,announce=false){
+      position.setAttribute('aria-live',announce?'polite':'off');
+      const target=(i+cards.length)%cards.length,old=current;
+      const previous=large.matches&&old!==target&&track.hasAttribute('data-animated')&&!reduce.matches&&list.clientWidth?directorySnapshot():null;
+      stopDirectoryMotion();
+      if(target!==current){freeze();remaining=cycleDuration;current=target;progressFills[current].style.transform='scaleX(0)';}
+      slides.forEach((slide,n)=>{
+        const forward=(n-current+cards.length)%cards.length;
+        const state=forward===0?'center':forward===1?'right':forward===cards.length-1?'left':forward<=cards.length/2?'off-right':'off-left';
+        slide.dataset.state=state;
+        slide.inert=large.matches&&!['center','left','right'].includes(state);
+        cards[n].inert=slide.inert;
+        buttons[n].setAttribute('aria-current',String(n===current));
+      });
+      layoutDirectory(old,previous);
+      position.textContent=(current+1)+' / '+cards.length;
+      prev.disabled=next.disabled=cards.length<2;
+      if(!large.matches){
+        const item=buttons[current],r=item.getBoundingClientRect(),lr=list.getBoundingClientRect();
+        if(r.left<lr.left||r.right>lr.right)list.scrollLeft+=r.left-lr.left;
+      }
+      requestAnimationFrame(measure);
+    }
+    function select(i,animate,automatic=false){
+      const target=(i+cards.length)%cards.length,old=current;
+      update(target,!automatic);
+      if(!large.matches&&track.clientWidth){
+        pending=target;
+        const wrap=Math.abs(old-target)>1;
+        track.scrollTo({left:offset(target),behavior:animate&&!reduce.matches&&!wrap?'smooth':'instant'});
+      }
+      if(large.matches)track.scrollLeft=0;
+      schedule();
+    }
+    function settled(){
+      if(large.matches||!track.clientWidth)return;
+      let n=0,best=Infinity;
+      slides.forEach((slide,i)=>{const d=Math.abs(offset(i)-track.scrollLeft);if(d<best){best=d;n=i;}});
+      if(pending!==null&&(best>4||n!==pending))return;
+      pending=null;if(n!==current)update(n,true);schedule();
+    }
+    if('onscrollend' in track)track.addEventListener('scrollend',settled);
+    else track.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(settled,150)},{passive:true});
+    function renderAutoplay(){
+      auto.innerHTML=playing?'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 5.5v9 M12.5 5.5v9"/></svg>':'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5.5 14 10 7 14.5Z"/></svg>';
+      const label=playing?(zh?'暂停自动轮播':'Pause autoplay'):(zh?'开始自动轮播':'Start autoplay');
+      auto.setAttribute('aria-label',label);auto.title=label;auto.disabled=cards.length<2;
+    }
+    function freeze(){
+      clearTimeout(autoTimer);
+      if(startedAt!==null){remaining=Math.max(0,remaining-(performance.now()-startedAt));startedAt=null;}
+      if(progressAnimation){progressAnimation.cancel();progressAnimation=null;}
+      progressFills[current].style.transform='scaleX('+(1-remaining/cycleDuration)+')';
+    }
+    function schedule(){
+      freeze();
+      if(playing&&!gameView.hidden&&!document.hidden&&!hovering&&!interacting&&cards.length>1&&!gameBrowser.querySelector(':focus-visible')){
+        startedAt=performance.now();
+        const from=1-remaining/cycleDuration;
+        if(!reduce.matches&&progressFills[current].animate){
+          progressAnimation=progressFills[current].animate([{transform:'scaleX('+from+')'},{transform:'scaleX(1)'}],{duration:remaining,easing:'linear',fill:'forwards'});
+        }
+        autoTimer=setTimeout(()=>select(current+1,true,true),Math.max(0,remaining));
+      }
+    }
+    auto.addEventListener('click',()=>{playing=!playing;renderAutoplay();schedule();});
+    gameBrowser.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;schedule();}});
+    gameBrowser.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovering=false;schedule();}});
+    gameBrowser.addEventListener('focusin',()=>requestAnimationFrame(schedule));
+    gameBrowser.addEventListener('focusout',()=>requestAnimationFrame(schedule));
+    track.addEventListener('pointerdown',()=>{interacting=true;if(!large.matches)pending=null;schedule();},{passive:true});
+    window.addEventListener('pointerup',()=>{if(interacting){interacting=false;schedule();}},{passive:true});
+    window.addEventListener('pointercancel',()=>{if(interacting){interacting=false;schedule();}},{passive:true});
+    reduce.addEventListener('change',()=>{if(reduce.matches)playing=false;renderAutoplay();schedule();});
+    document.addEventListener('visibilitychange',schedule);
+    prev.addEventListener('click',()=>select(current-1,true));next.addEventListener('click',()=>select(current+1,true));
+    const sync=()=>{if(!track.clientWidth)return;track.removeAttribute('data-animated');update(current);if(!large.matches){pending=current;track.scrollTo({left:offset(current),behavior:'instant'});}else{pending=null;track.scrollLeft=0;}requestAnimationFrame(()=>{measure();requestAnimationFrame(()=>track.setAttribute('data-animated',''));});};
+    large.addEventListener('change',sync);
+    const ro=new ResizeObserver(()=>{measure()});ro.observe(track);slides.forEach(s=>ro.observe(s));
+    window.addEventListener('hashchange',()=>{hovering=false;interacting=false;schedule();requestAnimationFrame(sync);});
+    track.setAttribute('data-ready','');
+    update(current);renderAutoplay();requestAnimationFrame(()=>{sync();schedule();});
+  }
   // A calm idle cycle: ink, emergence, rest, dissolve. Category previews win.
   if(ink){
     if(!home.hidden&&inkLoop)staticInk('intro');else staticInk('idle');
